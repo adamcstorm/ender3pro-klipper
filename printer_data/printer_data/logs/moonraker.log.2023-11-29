@@ -1,0 +1,1411 @@
+-------------------- Log Start | Wed Nov 29 06:09:16 2023 --------------------
+data_path: /home/astorm/printer_data
+is_default_data_path: False
+config_file: /home/astorm/printer_data/config/moonraker.conf
+startup_warnings: []
+verbose: False
+debug: False
+asyncio_debug: False
+is_backup_config: False
+is_python_package: False
+instance_uuid: c36c9b71789d4c6bb9bbf124de20152e
+unix_socket_path: /home/astorm/printer_data/comms/moonraker.sock
+software_version: v0.8.0-202-gdddd968
+git_branch: master
+git_remote: origin
+git_repo_url: https://github.com/Arksine/moonraker.git
+modified_files: []
+unofficial_components: []
+log_file: /home/astorm/printer_data/logs/moonraker.log
+python_version: 3.11.2 (main, Mar 13 2023, 12:18:29) [GCC 12.2.0]
+msgspec_enabled: False
+uvloop_enabled: False
+
+#################### Moonraker Configuration ####################
+
+[server]
+host = 0.0.0.0
+port = 7125
+klippy_uds_address = /home/astorm/printer_data/comms/klippy.sock
+
+[authorization]
+trusted_clients = 
+	10.0.0.0/8
+	127.0.0.0/8
+	169.254.0.0/16
+	172.16.0.0/12
+	192.168.0.0/16
+	FE80::/10
+	::1/128
+cors_domains = 
+	*.lan
+	*.local
+	*://localhost
+	*://localhost:*
+	*://my.mainsail.xyz
+	*://app.fluidd.xyz
+
+[octoprint_compat]
+
+[history]
+
+[update_manager]
+channel = dev
+refresh_interval = 168
+
+[update_manager mainsail-config]
+type = git_repo
+primary_branch = master
+path = ~/mainsail-config
+origin = https://github.com/mainsail-crew/mainsail-config.git
+managed_services = klipper
+
+[update_manager mainsail]
+type = web
+channel = stable
+repo = mainsail-crew/mainsail
+path = ~/mainsail
+
+[update_manager fluidd-config]
+type = git_repo
+primary_branch = master
+path = ~/fluidd-config
+origin = https://github.com/fluidd-core/fluidd-config.git
+managed_services = klipper
+
+[update_manager fluidd]
+type = web
+channel = stable
+repo = fluidd-core/fluidd
+path = ~/fluidd
+
+[update_manager mobileraker]
+type = git_repo
+path = /home/astorm/mobileraker_companion
+origin = https://github.com/Clon1998/mobileraker_companion.git
+primary_branch = main
+managed_services = mobileraker
+env = /home/astorm/mobileraker-env/bin/python
+requirements = scripts/mobileraker-requirements.txt
+install_script = scripts/install-mobileraker-companion.sh
+
+[update_manager crowsnest]
+type = git_repo
+path = ~/crowsnest
+origin = https://github.com/mainsail-crew/crowsnest.git
+managed_services = crowsnest
+install_script = tools/pkglist.sh
+
+[update_manager spyglass]
+type = git_repo
+channel = beta
+path = ~/spyglass
+origin = https://github.com/roamingthings/spyglass.git
+managed_services = spyglass
+
+#################################################################
+All Configuration Files:
+/home/astorm/printer_data/config/moonraker.conf
+#################################################################
+Unsafe Shutdown Count: 7
+
+System Info:
+
+***python***
+  version: (3, 11, 2, 'final', 0)
+  version_string: 3.11.2 (main, Mar 13 2023, 12:18:29) [GCC 12.2.0]
+
+***cpu_info***
+  cpu_count: 4
+  bits: 32bit
+  processor: aarch64
+  cpu_desc: 
+  serial_number: 10000000d770db2e
+  hardware_desc: BCM2835
+  model: Raspberry Pi 4 Model B Rev 1.4
+  total_memory: 3884228
+  memory_units: kB
+
+***sd_info***
+  manufacturer_id: 12
+  manufacturer: Unknown
+  oem_id: 3456
+  product_name: SMTC 
+  product_revision: 1.0
+  serial_number: 14a1193a
+  manufacturer_date: 11/2021
+  capacity: 58.2 GiB
+  total_bytes: 62534975488
+
+***distribution***
+  name: Raspbian GNU/Linux 12 (bookworm)
+  id: raspbian
+  version: 12
+  version_parts: {'major': '12', 'minor': '', 'build_number': ''}
+  like: debian
+  codename: bookworm
+  release_info: {}
+
+***virtualization***
+  virt_type: none
+  virt_identifier: none
+
+***network***
+
+***canbus***
+
+***Allowed Services***
+  klipper_mcu
+  webcamd
+  MoonCord
+  KlipperScreen
+  moonraker-telegram-bot
+  moonraker-obico
+  sonar
+  crowsnest
+  octoeverywhere
+  ratos-configurator
+  mobileraker
+  spyglass
+
+Systemd unit moonraker.service:
+unit_name: moonraker.service
+is_default: True
+manager: systemd
+Properties:
+**Requires=['sysinit.target', 'system.slice', '-.mount', 'network-online.target']
+**After=['systemd-journald.socket', 'network-online.target', 'sysinit.target', 'system.slice', '-.mount', 'basic.target']
+**SupplementaryGroups=['moonraker-admin']
+**EnvironmentFiles=/home/astorm/printer_data/systemd/moonraker.env
+**ExecStart=/home/astorm/moonraker-env/bin/python $MOONRAKER_ARGS
+**WorkingDirectory=/home/astorm/moonraker
+**FragmentPath=/etc/systemd/system/moonraker.service
+**Description=API Server for Klipper SV1
+**User=astorm
+
+Systemd unit klipper.service:
+unit_name: klipper.service
+is_default: True
+manager: systemd
+Properties:
+**Requires=['sysinit.target', 'system.slice', '-.mount']
+**After=['-.mount', 'basic.target', 'network-online.target', 'systemd-journald.socket', 'sysinit.target', 'system.slice']
+**SupplementaryGroups=[]
+**EnvironmentFiles=/home/astorm/printer_data/systemd/klipper.env
+**ExecStart=/home/astorm/klippy-env/bin/python $KLIPPER_ARGS
+**WorkingDirectory=/home/astorm/klipper
+**FragmentPath=/etc/systemd/system/klipper.service
+**Description=Klipper 3D Printer Firmware SV1
+**User=astorm
+Git Repo moonraker: No warnings detected
+Git Repo klipper: No warnings detected
+Git Repo mainsail-config: No warnings detected
+Git Repo fluidd-config: No warnings detected
+Git Repo mobileraker: No warnings detected
+Git Repo crowsnest: No warnings detected
+Git Repo spyglass: Warnings detected:
+  Repo not on offical remote/branch, expected: origin/master, detected: origin/main
+Klipper Version: v0.12.0-8-g187cc2f1
+2023-11-29 00:09:16,712 [authorization.py:_prune_conn_handler()] - Trusted Connection Expired, IP: 192.168.20.1
+2023-11-29 00:13:32,443 [authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 192.168.20.1
+2023-11-29 00:16:18,102 [websockets.py:write_to_socket()] - Websocket closed while writing: 3902570960
+2023-11-29 00:16:23,002 [websockets.py:on_close()] - Websocket Closed: ID: 3902570960 Close Code: None, Close Reason: None, Pong Time Elapsed: 44.94
+2023-11-29 01:24:16,727 [authorization.py:_prune_conn_handler()] - Trusted Connection Expired, IP: 192.168.20.1
+2023-11-29 06:55:04,888 [authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 192.168.20.1
+2023-11-29 07:46:21,228 [app.py:log_request()] - 101 GET /websocket (192.168.20.1) [_API_KEY_USER_] 2.64ms
+2023-11-29 07:46:21,229 [websockets.py:open()] - Websocket Opened: ID: 3903442288, Proxied: True, User Agent: Dart/3.1 (dart:io), Host Name: klipper.the-storms.net
+2023-11-29 07:46:59,761 [websockets.py:on_close()] - Websocket Closed: ID: 3903442288 Close Code: None, Close Reason: None, Pong Time Elapsed: 8.25
+2023-11-29 07:47:41,958 [app.py:log_request()] - 101 GET /websocket (192.168.20.1) [_API_KEY_USER_] 2.29ms
+2023-11-29 07:47:41,958 [websockets.py:open()] - Websocket Opened: ID: 3902603440, Proxied: True, User Agent: Dart/3.1 (dart:io), Host Name: klipper.the-storms.net
+2023-11-29 07:48:32,007 [websockets.py:write_to_socket()] - Websocket closed while writing: 3902603440
+2023-11-29 07:48:36,961 [websockets.py:on_close()] - Websocket Closed: ID: 3902603440 Close Code: None, Close Reason: None, Pong Time Elapsed: 44.93
+2023-11-29 08:33:21,346 [app.py:log_request()] - 101 GET /websocket (192.168.20.1) [_API_KEY_USER_] 1.97ms
+2023-11-29 08:33:21,347 [websockets.py:open()] - Websocket Opened: ID: 3902551952, Proxied: True, User Agent: Dart/3.1 (dart:io), Host Name: klipper.the-storms.net
+2023-11-29 08:33:48,610 [websockets.py:on_close()] - Websocket Closed: ID: 3902551952 Close Code: None, Close Reason: None, Pong Time Elapsed: 6.91
+2023-11-29 09:12:09,021 [app.py:log_request()] - 101 GET /websocket?token=ATFMHJMSQNLEDSJ6E24FT7XB5D6SL7RP (192.168.20.1) [_TRUSTED_USER_] 2.36ms
+2023-11-29 09:12:09,021 [websockets.py:open()] - Websocket Opened: ID: 3902699984, Proxied: True, User Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36, Host Name: klipper.the-storms.net
+2023-11-29 09:12:09,072 [websockets.py:_handle_identify()] - Websocket 3902699984 Client Identified - Name: fluidd, Version: 1.26.3-79daaf0, Type: web
+2023-11-29 09:12:09,073 [file_manager.py:get_file_list()] - Updating File List <config>...
+2023-11-29 09:22:28,271 [app.py:log_request()] - 101 GET /websocket?token=VYFROT7LQQVOIXARGCVQHQKQQHAO7JZN (192.168.20.1) [_TRUSTED_USER_] 1.52ms
+2023-11-29 09:22:28,271 [websockets.py:open()] - Websocket Opened: ID: 3902444592, Proxied: True, User Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36, Host Name: klipper.the-storms.net
+2023-11-29 09:22:28,444 [websockets.py:_handle_identify()] - Websocket 3902444592 Client Identified - Name: fluidd, Version: 1.26.3-79daaf0, Type: web
+2023-11-29 09:22:28,445 [file_manager.py:get_file_list()] - Updating File List <config>...
+2023-11-29 09:23:06,935 [app.py:prepare()] - Upload Request Received from 192.168.20.1
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryvyOjkbMa7200HQTA
+2023-11-29 09:23:06,943 [app.py:post()] - Processing Uploaded File: crowsnest.conf
+2023-11-29 09:23:06,947 [app.py:log_request()] - 201 POST /server/files/upload (192.168.20.1) [_TRUSTED_USER_] 12.52ms
+2023-11-29 09:23:10,921 [websockets.py:on_close()] - Websocket Closed: ID: 3902699984 Close Code: 1001, Close Reason: None, Pong Time Elapsed: 1.85
+2023-11-29 09:23:11,799 [app.py:log_request()] - 101 GET /websocket?token=C4LLDYYC74ERKJCABWCH6EM4KW3X7XVF (192.168.20.1) [_TRUSTED_USER_] 4.41ms
+2023-11-29 09:23:11,800 [websockets.py:open()] - Websocket Opened: ID: 3902544816, Proxied: True, User Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36, Host Name: klipper.the-storms.net
+2023-11-29 09:23:11,851 [websockets.py:_handle_identify()] - Websocket 3902544816 Client Identified - Name: fluidd, Version: 1.26.3-79daaf0, Type: web
+2023-11-29 09:23:11,851 [file_manager.py:get_file_list()] - Updating File List <config>...
+2023-11-29 09:23:34,687 [app.py:prepare()] - Upload Request Received from 192.168.20.1
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryKKqkbsjaue1kP7cC
+2023-11-29 09:23:34,699 [app.py:post()] - Processing Uploaded File: crowsnest.conf
+2023-11-29 09:23:34,708 [app.py:log_request()] - 201 POST /server/files/upload (192.168.20.1) [_TRUSTED_USER_] 22.27ms
+2023-11-29 09:23:43,503 [websockets.py:on_close()] - Websocket Closed: ID: 3902544816 Close Code: 1001, Close Reason: None, Pong Time Elapsed: 1.65
+2023-11-29 09:23:44,313 [app.py:log_request()] - 101 GET /websocket?token=I27XIX4EBWZUEP5M6J4OQ4RTVGS26UAA (192.168.20.1) [_TRUSTED_USER_] 1.42ms
+2023-11-29 09:23:44,314 [websockets.py:open()] - Websocket Opened: ID: 3902542000, Proxied: True, User Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36, Host Name: klipper.the-storms.net
+2023-11-29 09:23:44,378 [websockets.py:_handle_identify()] - Websocket 3902542000 Client Identified - Name: fluidd, Version: 1.26.3-79daaf0, Type: web
+2023-11-29 09:23:44,379 [file_manager.py:get_file_list()] - Updating File List <config>...
+2023-11-29 09:24:01,280 [app.py:prepare()] - Upload Request Received from 192.168.20.1
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryyxfBIetZ4e1fJJrH
+2023-11-29 09:24:01,299 [app.py:post()] - Processing Uploaded File: crowsnest.conf
+2023-11-29 09:24:01,309 [app.py:log_request()] - 201 POST /server/files/upload (192.168.20.1) [_TRUSTED_USER_] 31.26ms
+2023-11-29 09:24:08,604 [websockets.py:on_close()] - Websocket Closed: ID: 3902542000 Close Code: 1001, Close Reason: None, Pong Time Elapsed: 4.24
+2023-11-29 09:24:09,307 [app.py:log_request()] - 101 GET /websocket?token=G7J2YKH5GDE3EZROAIH24IQSTQRN2ALR (192.168.20.1) [_TRUSTED_USER_] 1.27ms
+2023-11-29 09:24:09,307 [websockets.py:open()] - Websocket Opened: ID: 3902437168, Proxied: True, User Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36, Host Name: klipper.the-storms.net
+2023-11-29 09:24:09,356 [websockets.py:_handle_identify()] - Websocket 3902437168 Client Identified - Name: fluidd, Version: 1.26.3-79daaf0, Type: web
+2023-11-29 09:24:09,358 [file_manager.py:get_file_list()] - Updating File List <config>...
+2023-11-29 09:24:24,948 [app.py:prepare()] - Upload Request Received from 192.168.20.1
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryeiZycvPdNj65H3K7
+2023-11-29 09:24:24,962 [app.py:post()] - Processing Uploaded File: crowsnest.conf
+2023-11-29 09:24:24,971 [app.py:log_request()] - 201 POST /server/files/upload (192.168.20.1) [_TRUSTED_USER_] 24.51ms
+2023-11-29 09:24:32,815 [websockets.py:on_close()] - Websocket Closed: ID: 3902437168 Close Code: 1001, Close Reason: None, Pong Time Elapsed: 3.46
+2023-11-29 09:24:33,580 [app.py:log_request()] - 101 GET /websocket?token=UGPLZO6WWM5KXNYUKCJQICGRJG7XVMMA (192.168.20.1) [_TRUSTED_USER_] 1.64ms
+2023-11-29 09:24:33,581 [websockets.py:open()] - Websocket Opened: ID: 3902521872, Proxied: True, User Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36, Host Name: klipper.the-storms.net
+2023-11-29 09:24:33,629 [websockets.py:_handle_identify()] - Websocket 3902521872 Client Identified - Name: fluidd, Version: 1.26.3-79daaf0, Type: web
+2023-11-29 09:24:33,630 [file_manager.py:get_file_list()] - Updating File List <config>...
+2023-11-29 09:24:59,313 [app.py:prepare()] - Upload Request Received from 192.168.20.1
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryL8El76zOn7qX0DXt
+2023-11-29 09:24:59,326 [app.py:post()] - Processing Uploaded File: crowsnest.conf
+2023-11-29 09:24:59,334 [app.py:log_request()] - 201 POST /server/files/upload (192.168.20.1) [_TRUSTED_USER_] 22.10ms
+2023-11-29 09:25:06,395 [websockets.py:on_close()] - Websocket Closed: ID: 3902521872 Close Code: 1001, Close Reason: None, Pong Time Elapsed: 2.76
+2023-11-29 09:25:07,162 [app.py:log_request()] - 101 GET /websocket?token=QHWAHJSVLMAISEN52BELX3WXSL4WDCOS (192.168.20.1) [_TRUSTED_USER_] 1.51ms
+2023-11-29 09:25:07,162 [websockets.py:open()] - Websocket Opened: ID: 3902598832, Proxied: True, User Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36, Host Name: klipper.the-storms.net
+2023-11-29 09:25:07,210 [websockets.py:_handle_identify()] - Websocket 3902598832 Client Identified - Name: fluidd, Version: 1.26.3-79daaf0, Type: web
+2023-11-29 09:25:07,211 [file_manager.py:get_file_list()] - Updating File List <config>...
+2023-11-29 09:25:14,800 [app.py:prepare()] - Upload Request Received from 192.168.20.1
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryjlC32p7hU8AluEkk
+2023-11-29 09:25:14,813 [app.py:post()] - Processing Uploaded File: crowsnest.conf
+2023-11-29 09:25:14,823 [app.py:log_request()] - 201 POST /server/files/upload (192.168.20.1) [_TRUSTED_USER_] 23.83ms
+2023-11-29 09:25:20,207 [websockets.py:on_close()] - Websocket Closed: ID: 3902598832 Close Code: 1001, Close Reason: None, Pong Time Elapsed: 2.99
+2023-11-29 09:25:20,977 [app.py:log_request()] - 101 GET /websocket?token=LFJP52IW6AXNKEIQZLLSIYLF4NE2QQBO (192.168.20.1) [_TRUSTED_USER_] 1.61ms
+2023-11-29 09:25:20,977 [websockets.py:open()] - Websocket Opened: ID: 3902575440, Proxied: True, User Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36, Host Name: klipper.the-storms.net
+2023-11-29 09:25:21,029 [websockets.py:_handle_identify()] - Websocket 3902575440 Client Identified - Name: fluidd, Version: 1.26.3-79daaf0, Type: web
+2023-11-29 09:25:21,029 [file_manager.py:get_file_list()] - Updating File List <config>...
+2023-11-29 09:25:33,236 [app.py:prepare()] - Upload Request Received from 192.168.20.1
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary0coMvNoB3hXhVSFJ
+2023-11-29 09:25:33,247 [app.py:post()] - Processing Uploaded File: crowsnest.conf
+2023-11-29 09:25:33,255 [app.py:log_request()] - 201 POST /server/files/upload (192.168.20.1) [_TRUSTED_USER_] 20.23ms
+2023-11-29 09:25:37,615 [websockets.py:on_close()] - Websocket Closed: ID: 3902575440 Close Code: 1001, Close Reason: None, Pong Time Elapsed: 6.59
+2023-11-29 09:25:38,422 [app.py:log_request()] - 101 GET /websocket?token=TZVFEFELWREZI5E6MY6HRRN7JJKQ5NYM (192.168.20.1) [_TRUSTED_USER_] 1.97ms
+2023-11-29 09:25:38,422 [websockets.py:open()] - Websocket Opened: ID: 3902515568, Proxied: True, User Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36, Host Name: klipper.the-storms.net
+2023-11-29 09:25:38,473 [websockets.py:_handle_identify()] - Websocket 3902515568 Client Identified - Name: fluidd, Version: 1.26.3-79daaf0, Type: web
+2023-11-29 09:25:38,473 [file_manager.py:get_file_list()] - Updating File List <config>...
+2023-11-29 09:27:27,609 [websockets.py:on_close()] - Websocket Closed: ID: 3902444592 Close Code: 1001, Close Reason: None, Pong Time Elapsed: 9.28
+2023-11-29 09:30:14,260 [app.py:log_request()] - 101 GET /websocket?token=YF4T5FTGTYZGPLNTTD3PSAHRJIVSSBAV (192.168.20.1) [_TRUSTED_USER_] 2.75ms
+2023-11-29 09:30:14,261 [websockets.py:open()] - Websocket Opened: ID: 3902551920, Proxied: True, User Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36, Host Name: klipper.the-storms.net
+2023-11-29 09:30:14,520 [websockets.py:_handle_identify()] - Websocket 3902551920 Client Identified - Name: fluidd, Version: 1.26.3-79daaf0, Type: web
+2023-11-29 09:30:14,521 [file_manager.py:get_file_list()] - Updating File List <config>...
+2023-11-29 09:30:26,453 [app.py:prepare()] - Upload Request Received from 192.168.20.1
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryaOoZ5lMNevkkv30B
+2023-11-29 09:30:26,467 [app.py:post()] - Processing Uploaded File: crowsnest.conf
+2023-11-29 09:30:26,478 [app.py:log_request()] - 201 POST /server/files/upload (192.168.20.1) [_TRUSTED_USER_] 25.95ms
+2023-11-29 09:30:31,898 [websockets.py:on_close()] - Websocket Closed: ID: 3902515568 Close Code: 1001, Close Reason: None, Pong Time Elapsed: 3.43
+2023-11-29 09:30:32,716 [app.py:log_request()] - 101 GET /websocket?token=5JDMYD2JSABEBG2QIUE475YBM7LY4SA2 (192.168.20.1) [_TRUSTED_USER_] 1.53ms
+2023-11-29 09:30:32,716 [websockets.py:open()] - Websocket Opened: ID: 3903439632, Proxied: True, User Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36, Host Name: klipper.the-storms.net
+2023-11-29 09:30:32,786 [websockets.py:_handle_identify()] - Websocket 3903439632 Client Identified - Name: fluidd, Version: 1.26.3-79daaf0, Type: web
+2023-11-29 09:30:32,786 [file_manager.py:get_file_list()] - Updating File List <config>...
+2023-11-29 09:31:47,656 [websockets.py:on_close()] - Websocket Closed: ID: 3903439632 Close Code: 1001, Close Reason: None, Pong Time Elapsed: 4.89
+2023-11-29 10:03:50,144 [app.py:log_request()] - 101 GET /websocket (192.168.20.1) [_API_KEY_USER_] 2.59ms
+2023-11-29 10:03:50,144 [websockets.py:open()] - Websocket Opened: ID: 3902574640, Proxied: True, User Agent: Dart/3.1 (dart:io), Host Name: klipper.the-storms.net
+2023-11-29 10:04:40,149 [websockets.py:write_to_socket()] - Websocket closed while writing: 3902574640
+2023-11-29 10:04:45,147 [websockets.py:on_close()] - Websocket Closed: ID: 3902574640 Close Code: None, Close Reason: None, Pong Time Elapsed: 44.78
+2023-11-29 10:14:54,383 [websockets.py:write_to_socket()] - Websocket closed while writing: 3902551920
+2023-11-29 10:14:59,263 [websockets.py:on_close()] - Websocket Closed: ID: 3902551920 Close Code: None, Close Reason: None, Pong Time Elapsed: 44.95
+2023-11-29 12:53:07,869 [app.py:log_request()] - 101 GET /websocket?token=EX4K2ITJHT6ZCOZUDBOOGEP6OGHHTVRZ (192.168.20.1) [_TRUSTED_USER_] 2.04ms
+2023-11-29 12:53:07,869 [websockets.py:open()] - Websocket Opened: ID: 3902587792, Proxied: True, User Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36, Host Name: klipper.the-storms.net
+2023-11-29 12:53:07,931 [websockets.py:_handle_identify()] - Websocket 3902587792 Client Identified - Name: fluidd, Version: 1.26.3-79daaf0, Type: web
+2023-11-29 12:53:07,932 [file_manager.py:get_file_list()] - Updating File List <config>...
+2023-11-29 12:53:23,843 [app.py:prepare()] - Upload Request Received from 192.168.20.1
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7yMjbbtS8AAT8KtW
+2023-11-29 12:53:23,850 [app.py:post()] - Processing Uploaded File: features.cfg
+2023-11-29 12:53:23,856 [app.py:log_request()] - 201 POST /server/files/upload (192.168.20.1) [_TRUSTED_USER_] 13.08ms
+2023-11-29 12:53:24,984 [klippy_connection.py:_on_connection_closed()] - Klippy Connection Removed
+2023-11-29 12:53:25,083 [common.py:build_error()] - JSON-RPC Request Error - Requested Method: printer.info, Code: 503, Message: Klippy Host not connected
+2023-11-29 12:53:26,242 [klippy_connection.py:_do_connect()] - Klippy Connection Established
+2023-11-29 12:53:27,822 [klippy_connection.py:_request_initial_subscriptions()] - Webhooks Subscribed
+2023-11-29 12:53:27,823 [klippy_connection.py:_request_initial_subscriptions()] - GCode Output Subscribed
+2023-11-29 12:53:28,073 [job_state.py:_handle_started()] - Job state initialized: standby
+2023-11-29 12:53:28,324 [authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 127.0.0.1
+2023-11-29 12:53:28,348 [klippy_connection.py:_check_ready()] - Klippy ready
+2023-11-29 12:53:28,829 [data_store.py:_init_sensors()] - Configuring available sensors: ['heater_bed', 'temperature_sensor MCU', 'temperature_sensor Pi', 'extruder']
+2023-11-29 12:53:28,864 [file_manager.py:get_file_list()] - Updating File List <gcodes>...
+2023-11-29 12:59:09,472 [base_deploy.py:log_info()] - PackageKit: Detected 44 package updates:
+curl
+dbus
+dbus-bin
+dbus-daemon
+dbus-session-bus-common
+dbus-system-bus-common
+dbus-user-session
+debianutils
+libcamera-apps-lite
+libcamera-dev
+libcamera-ipa
+libcamera0.1
+libcups2
+libcurl3-gnutls
+libcurl4
+libdbus-1-3
+libdbus-1-dev
+libgssapi-krb5-2
+libk5crypto3
+libkrb5-3
+libkrb5support0
+libnftables1
+libpam-systemd
+libpisp-common
+libsystemd-shared
+libsystemd0
+libtiff6
+libudev-dev
+libudev1
+nftables
+openssh-client
+openssh-server
+openssh-sftp-server
+python3-libcamera
+python3-picamera2
+rpi-eeprom
+ssh
+systemd
+systemd-sysv
+systemd-timesyncd
+udev
+libpisp1
+rpicam-apps-lite
+libpisp1.0.0
+2023-11-29 12:59:09,485 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/moonraker status --porcelain -b) successfully finished
+2023-11-29 12:59:09,496 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/moonraker branch --list --no-color) successfully finished
+2023-11-29 12:59:09,507 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/moonraker remote get-url origin) successfully finished
+2023-11-29 12:59:10,670 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/moonraker fetch origin --prune --progress) successfully finished
+2023-11-29 12:59:10,680 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/moonraker merge-base --is-ancestor HEAD origin/master) successfully finished
+2023-11-29 12:59:10,686 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/moonraker rev-parse HEAD) successfully finished
+2023-11-29 12:59:10,700 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/moonraker describe --always --tags --long --dirty --abbrev=8) successfully finished
+2023-11-29 12:59:10,706 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/moonraker rev-parse origin/master) successfully finished
+2023-11-29 12:59:10,719 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/moonraker describe origin/master --always --tags --long --abbrev=8) successfully finished
+2023-11-29 12:59:10,727 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/moonraker rev-list HEAD..fb15b2a3de1ac203a8bf2a700b08c649d23cd4a0 --count) successfully finished
+2023-11-29 12:59:10,735 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/moonraker log dddd968f82bf31155e295c170ebcce060d8d2cf9..origin/master --format="sha:%H%x1Dauthor:%an%x1Ddate:%ct%x1Dsubject:%s%x1Dmessage:%b%x1E" --max-count=100) successfully finished
+2023-11-29 12:59:10,781 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/moonraker for-each-ref --count=100 --sort='-creatordate' --contains=HEAD --merged=origin/master --format='%(if)%(*objecttype)%(then)%(*objecttype) %(*objectname)%(else)%(objecttype) %(objectname)%(end) %(refname)' 'refs/tags') successfully finished
+2023-11-29 12:59:10,781 [git_deploy.py:log_repo_info()] - Git Repo moonraker Detected:
+Owner: Arksine
+Repository Name: moonraker
+Path: /home/astorm/moonraker
+Remote: origin
+Branch: master
+Remote URL: https://github.com/Arksine/moonraker.git
+Recovery URL: https://github.com/Arksine/moonraker.git
+Current Commit SHA: dddd968f82bf31155e295c170ebcce060d8d2cf9
+Upstream Commit SHA: fb15b2a3de1ac203a8bf2a700b08c649d23cd4a0
+Current Version: v0.8.0-202-gdddd968f
+Upstream Version: v0.8.0-204-gfb15b2a3
+Rollback Commit: 975011d19078c209ff5175698962ab12c10b1a07
+Rollback Branch: master
+Rollback Version: v0.8.0-197-g975011d1
+Is Dirty: False
+Is Detached: False
+Is Shallow: False
+Commits Behind Count: 2
+Diverged: False
+2023-11-29 12:59:10,781 [base_deploy.py:log_info()] - Git Repo moonraker: Channel: dev
+2023-11-29 12:59:10,781 [base_deploy.py:log_info()] - Git Repo moonraker: Validity check for git repo passed
+2023-11-29 12:59:10,806 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/klipper status --porcelain -b) successfully finished
+2023-11-29 12:59:10,817 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/klipper branch --list --no-color) successfully finished
+2023-11-29 12:59:10,827 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/klipper remote get-url origin) successfully finished
+2023-11-29 12:59:12,035 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/klipper fetch origin --prune --progress) successfully finished
+2023-11-29 12:59:12,042 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/klipper merge-base --is-ancestor HEAD origin/master) successfully finished
+2023-11-29 12:59:12,048 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/klipper rev-parse HEAD) successfully finished
+2023-11-29 12:59:12,144 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/klipper describe --always --tags --long --dirty --abbrev=8) successfully finished
+2023-11-29 12:59:12,149 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/klipper rev-parse origin/master) successfully finished
+2023-11-29 12:59:12,238 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/klipper describe origin/master --always --tags --long --abbrev=8) successfully finished
+2023-11-29 12:59:12,245 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/klipper rev-list HEAD..38221df83ada0a1a9731b18b0226a02726b1c236 --count) successfully finished
+2023-11-29 12:59:12,252 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/klipper log 187cc2f1b89e3870d694f8db6a64b116992106b7..origin/master --format="sha:%H%x1Dauthor:%an%x1Ddate:%ct%x1Dsubject:%s%x1Dmessage:%b%x1E" --max-count=100) successfully finished
+2023-11-29 12:59:12,349 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/klipper for-each-ref --count=100 --sort='-creatordate' --contains=HEAD --merged=origin/master --format='%(if)%(*objecttype)%(then)%(*objecttype) %(*objectname)%(else)%(objecttype) %(objectname)%(end) %(refname)' 'refs/tags') successfully finished
+2023-11-29 12:59:12,349 [git_deploy.py:log_repo_info()] - Git Repo klipper Detected:
+Owner: Klipper3d
+Repository Name: klipper
+Path: /home/astorm/klipper
+Remote: origin
+Branch: master
+Remote URL: https://github.com/Klipper3d/klipper
+Recovery URL: https://github.com/Klipper3d/klipper
+Current Commit SHA: 187cc2f1b89e3870d694f8db6a64b116992106b7
+Upstream Commit SHA: 38221df83ada0a1a9731b18b0226a02726b1c236
+Current Version: v0.12.0-8-g187cc2f1
+Upstream Version: v0.12.0-12-g38221df8
+Rollback Commit: 74473322e550e8ca1d7a9c513ea3a909b4845126
+Rollback Branch: master
+Rollback Version: v0.12.0-1-g74473322
+Is Dirty: False
+Is Detached: False
+Is Shallow: False
+Commits Behind Count: 4
+Diverged: False
+2023-11-29 12:59:12,349 [base_deploy.py:log_info()] - Git Repo klipper: Channel: dev
+2023-11-29 12:59:12,349 [base_deploy.py:log_info()] - Git Repo klipper: Validity check for git repo passed
+2023-11-29 12:59:12,375 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/mainsail-config status --porcelain -b) successfully finished
+2023-11-29 12:59:12,387 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/mainsail-config branch --list --no-color) successfully finished
+2023-11-29 12:59:12,397 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/mainsail-config remote get-url origin) successfully finished
+2023-11-29 12:59:12,799 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/mainsail-config fetch origin --prune --progress) successfully finished
+2023-11-29 12:59:12,806 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/mainsail-config merge-base --is-ancestor HEAD origin/master) successfully finished
+2023-11-29 12:59:12,812 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/mainsail-config rev-parse HEAD) successfully finished
+2023-11-29 12:59:12,819 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/mainsail-config describe --always --tags --long --dirty --abbrev=8) successfully finished
+2023-11-29 12:59:12,825 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/mainsail-config rev-parse origin/master) successfully finished
+2023-11-29 12:59:12,831 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/mainsail-config describe origin/master --always --tags --long --abbrev=8) successfully finished
+2023-11-29 12:59:12,838 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/mainsail-config rev-list HEAD..76a9999986b03abb3aed272dc0a818f13a18ea7e --count) successfully finished
+2023-11-29 12:59:12,839 [git_deploy.py:log_repo_info()] - Git Repo mainsail-config Detected:
+Owner: mainsail-crew
+Repository Name: mainsail-config
+Path: /home/astorm/mainsail-config
+Remote: origin
+Branch: master
+Remote URL: https://github.com/mainsail-crew/mainsail-config.git
+Recovery URL: https://github.com/mainsail-crew/mainsail-config.git
+Current Commit SHA: 76a9999986b03abb3aed272dc0a818f13a18ea7e
+Upstream Commit SHA: 76a9999986b03abb3aed272dc0a818f13a18ea7e
+Current Version: v1.1.0-1-g76a99999
+Upstream Version: v1.1.0-1-g76a99999
+Rollback Commit: 76a9999986b03abb3aed272dc0a818f13a18ea7e
+Rollback Branch: master
+Rollback Version: v1.1.0-1-g76a99999
+Is Dirty: False
+Is Detached: False
+Is Shallow: False
+Commits Behind Count: 0
+Diverged: False
+2023-11-29 12:59:12,839 [base_deploy.py:log_info()] - Git Repo mainsail-config: Channel: dev
+2023-11-29 12:59:12,839 [base_deploy.py:log_info()] - Git Repo mainsail-config: Validity check for git repo passed
+2023-11-29 12:59:13,056 [web_deploy.py:_log_client_info()] - Web Client mainsail Detected:
+Repo: mainsail-crew/mainsail
+Channel: stable
+Path: /home/astorm/mainsail
+Local Version: v2.8.0
+Remote Version: v2.8.0
+Valid: True
+Fallback Client Detected: False
+Pre-release: False
+Download Url: https://github.com/mainsail-crew/mainsail/releases/download/v2.8.0/mainsail.zip
+Download Size: 2147663
+Content Type: application/zip
+Rollback Version: v2.8.0
+Rollback Repo: mainsail-crew/mainsail
+2023-11-29 12:59:13,072 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/fluidd-config status --porcelain -b) successfully finished
+2023-11-29 12:59:13,084 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/fluidd-config branch --list --no-color) successfully finished
+2023-11-29 12:59:13,094 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/fluidd-config remote get-url origin) successfully finished
+2023-11-29 12:59:13,562 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/fluidd-config fetch origin --prune --progress) successfully finished
+2023-11-29 12:59:13,568 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/fluidd-config merge-base --is-ancestor HEAD origin/master) successfully finished
+2023-11-29 12:59:13,576 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/fluidd-config rev-parse HEAD) successfully finished
+2023-11-29 12:59:13,583 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/fluidd-config describe --always --tags --long --dirty --abbrev=8) successfully finished
+2023-11-29 12:59:13,589 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/fluidd-config rev-parse origin/master) successfully finished
+2023-11-29 12:59:13,596 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/fluidd-config describe origin/master --always --tags --long --abbrev=8) successfully finished
+2023-11-29 12:59:13,603 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/fluidd-config rev-list HEAD..d44ec292b776131f892ab1650eaab89e14d2199f --count) successfully finished
+2023-11-29 12:59:13,610 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/fluidd-config rev-list HEAD --count) successfully finished
+2023-11-29 12:59:13,610 [git_deploy.py:_set_versions()] - Git repo fluidd-config: Failed to detect current version, got 'd44ec292'. Falling back to inferred version: v0.0.0-10-gd44ec292-inferred
+2023-11-29 12:59:13,617 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/fluidd-config rev-list d44ec292b776131f892ab1650eaab89e14d2199f --count) successfully finished
+2023-11-29 12:59:13,617 [git_deploy.py:_set_versions()] - Git repo fluidd-config: Failed to detect upstream version, got 'd44ec292'. Falling back to inferred version: v0.0.0-10-inferred
+2023-11-29 12:59:13,618 [git_deploy.py:log_repo_info()] - Git Repo fluidd-config Detected:
+Owner: fluidd-core
+Repository Name: fluidd-config
+Path: /home/astorm/fluidd-config
+Remote: origin
+Branch: master
+Remote URL: https://github.com/fluidd-core/fluidd-config.git
+Recovery URL: https://github.com/fluidd-core/fluidd-config.git
+Current Commit SHA: d44ec292b776131f892ab1650eaab89e14d2199f
+Upstream Commit SHA: d44ec292b776131f892ab1650eaab89e14d2199f
+Current Version: v0.0.0-10-gd44ec292-inferred
+Upstream Version: v0.0.0-10-inferred
+Rollback Commit: d44ec292b776131f892ab1650eaab89e14d2199f
+Rollback Branch: master
+Rollback Version: v0.0.0-10-gd44ec292-inferred
+Is Dirty: False
+Is Detached: False
+Is Shallow: False
+Commits Behind Count: 0
+Diverged: False
+2023-11-29 12:59:13,618 [base_deploy.py:log_info()] - Git Repo fluidd-config: Channel: dev
+2023-11-29 12:59:13,618 [base_deploy.py:log_info()] - Git Repo fluidd-config: Validity check for git repo passed
+2023-11-29 12:59:13,836 [web_deploy.py:_log_client_info()] - Web Client fluidd Detected:
+Repo: fluidd-core/fluidd
+Channel: stable
+Path: /home/astorm/fluidd
+Local Version: v1.26.3
+Remote Version: v1.26.3
+Valid: True
+Fallback Client Detected: False
+Pre-release: False
+Download Url: https://github.com/fluidd-core/fluidd/releases/download/v1.26.3/fluidd.zip
+Download Size: 3547771
+Content Type: application/zip
+Rollback Version: v1.26.2
+Rollback Repo: fluidd-core/fluidd
+2023-11-29 12:59:13,847 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/mobileraker_companion status --porcelain -b) successfully finished
+2023-11-29 12:59:13,858 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/mobileraker_companion branch --list --no-color) successfully finished
+2023-11-29 12:59:13,868 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/mobileraker_companion remote get-url origin) successfully finished
+2023-11-29 12:59:14,252 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/mobileraker_companion fetch origin --prune --progress) successfully finished
+2023-11-29 12:59:14,259 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/mobileraker_companion merge-base --is-ancestor HEAD origin/main) successfully finished
+2023-11-29 12:59:14,264 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/mobileraker_companion rev-parse HEAD) successfully finished
+2023-11-29 12:59:14,273 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/mobileraker_companion describe --always --tags --long --dirty --abbrev=8) successfully finished
+2023-11-29 12:59:14,279 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/mobileraker_companion rev-parse origin/main) successfully finished
+2023-11-29 12:59:14,287 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/mobileraker_companion describe origin/main --always --tags --long --abbrev=8) successfully finished
+2023-11-29 12:59:14,294 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/mobileraker_companion rev-list HEAD..81ae9a04fca856969c2330721d2effac9014625a --count) successfully finished
+2023-11-29 12:59:14,294 [git_deploy.py:log_repo_info()] - Git Repo mobileraker Detected:
+Owner: Clon1998
+Repository Name: mobileraker_companion
+Path: /home/astorm/mobileraker_companion
+Remote: origin
+Branch: main
+Remote URL: https://github.com/Clon1998/mobileraker_companion.git
+Recovery URL: https://github.com/Clon1998/mobileraker_companion.git
+Current Commit SHA: 81ae9a04fca856969c2330721d2effac9014625a
+Upstream Commit SHA: 81ae9a04fca856969c2330721d2effac9014625a
+Current Version: v0.4.0-31-g81ae9a04
+Upstream Version: v0.4.0-31-g81ae9a04
+Rollback Commit: 5a4cae4aa8fe5edf5dbe7a61aa9100041b73d680
+Rollback Branch: main
+Rollback Version: v0.4.0-29-g5a4cae4a
+Is Dirty: False
+Is Detached: False
+Is Shallow: False
+Commits Behind Count: 0
+Diverged: False
+2023-11-29 12:59:14,294 [base_deploy.py:log_info()] - Git Repo mobileraker: Channel: dev
+2023-11-29 12:59:14,294 [base_deploy.py:log_info()] - Git Repo mobileraker: Validity check for git repo passed
+2023-11-29 12:59:14,313 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/crowsnest status --porcelain -b) successfully finished
+2023-11-29 12:59:14,327 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/crowsnest branch --list --no-color) successfully finished
+2023-11-29 12:59:14,345 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/crowsnest remote get-url origin) successfully finished
+2023-11-29 12:59:15,021 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/crowsnest fetch origin --prune --progress) successfully finished
+2023-11-29 12:59:15,028 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/crowsnest merge-base --is-ancestor HEAD origin/master) successfully finished
+2023-11-29 12:59:15,034 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/crowsnest rev-parse HEAD) successfully finished
+2023-11-29 12:59:15,044 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/crowsnest describe --always --tags --long --dirty --abbrev=8) successfully finished
+2023-11-29 12:59:15,049 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/crowsnest rev-parse origin/master) successfully finished
+2023-11-29 12:59:15,059 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/crowsnest describe origin/master --always --tags --long --abbrev=8) successfully finished
+2023-11-29 12:59:15,066 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/crowsnest rev-list HEAD..f7ac6aa298143f0019eae9b2b2be8039196ebeda --count) successfully finished
+2023-11-29 12:59:15,074 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/crowsnest log 380c1776207bc8d69f18daa651413e01fb879c74..origin/master --format="sha:%H%x1Dauthor:%an%x1Ddate:%ct%x1Dsubject:%s%x1Dmessage:%b%x1E" --max-count=100) successfully finished
+2023-11-29 12:59:15,092 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/crowsnest for-each-ref --count=100 --sort='-creatordate' --contains=HEAD --merged=origin/master --format='%(if)%(*objecttype)%(then)%(*objecttype) %(*objectname)%(else)%(objecttype) %(objectname)%(end) %(refname)' 'refs/tags') successfully finished
+2023-11-29 12:59:15,092 [git_deploy.py:log_repo_info()] - Git Repo crowsnest Detected:
+Owner: mainsail-crew
+Repository Name: crowsnest
+Path: /home/astorm/crowsnest
+Remote: origin
+Branch: master
+Remote URL: https://github.com/mainsail-crew/crowsnest.git
+Recovery URL: https://github.com/mainsail-crew/crowsnest.git
+Current Commit SHA: 380c1776207bc8d69f18daa651413e01fb879c74
+Upstream Commit SHA: f7ac6aa298143f0019eae9b2b2be8039196ebeda
+Current Version: v4.1.0-1-g380c1776
+Upstream Version: v4.1.1-1-gf7ac6aa2
+Rollback Commit: 4050a3bcf846f2c97142f2569bdf3c9cabbd6f54
+Rollback Branch: master
+Rollback Version: v4.0.5-1-g4050a3bc
+Is Dirty: False
+Is Detached: False
+Is Shallow: False
+Commits Behind Count: 8
+Diverged: False
+2023-11-29 12:59:15,092 [base_deploy.py:log_info()] - Git Repo crowsnest: Channel: dev
+2023-11-29 12:59:15,092 [base_deploy.py:log_info()] - Git Repo crowsnest: Validity check for git repo passed
+2023-11-29 12:59:15,130 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/spyglass status --porcelain -b) successfully finished
+2023-11-29 12:59:15,142 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/spyglass branch --list --no-color) successfully finished
+2023-11-29 12:59:15,152 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/spyglass remote get-url origin) successfully finished
+2023-11-29 12:59:15,659 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/spyglass fetch origin --prune --progress) successfully finished
+2023-11-29 12:59:15,666 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/spyglass merge-base --is-ancestor HEAD origin/main) successfully finished
+2023-11-29 12:59:15,672 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/spyglass rev-parse HEAD) successfully finished
+2023-11-29 12:59:15,681 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/spyglass describe --always --tags --long --dirty --abbrev=8) successfully finished
+2023-11-29 12:59:15,689 [shell_command.py:_check_proc_success()] - Command (git -C /home/astorm/spyglass for-each-ref --count=100 --sort='-creatordate' --contains=HEAD --merged=origin/main --format='%(if)%(*objecttype)%(then)%(*objecttype) %(*objectname)%(else)%(objecttype) %(objectname)%(end) %(refname)' 'refs/tags') successfully finished
+2023-11-29 12:59:15,689 [git_deploy.py:log_repo_info()] - Git Repo spyglass Detected:
+Owner: roamingthings
+Repository Name: spyglass
+Path: /home/astorm/spyglass
+Remote: origin
+Branch: main
+Remote URL: https://github.com/roamingthings/spyglass
+Recovery URL: https://github.com/roamingthings/spyglass
+Current Commit SHA: 0ff7168fdfe84ec09017cc8804c82005306fa24a
+Upstream Commit SHA: 0ff7168fdfe84ec09017cc8804c82005306fa24a
+Current Version: 0.13.0-2-g0ff7168f
+Upstream Version: 0.13.0-2-g0ff7168f
+Rollback Commit: 0ff7168fdfe84ec09017cc8804c82005306fa24a
+Rollback Branch: main
+Rollback Version: 0.13.0-2-g0ff7168f
+Is Dirty: False
+Is Detached: False
+Is Shallow: False
+Commits Behind Count: 0
+Diverged: False
+Repo Warnings:
+  Repo not on offical remote/branch, expected: origin/master, detected: origin/main
+2023-11-29 12:59:15,690 [base_deploy.py:log_info()] - Git Repo spyglass: Channel: beta
+2023-11-29 12:59:15,690 [base_deploy.py:log_info()] - Git Repo spyglass: Validity check for git repo passed
+2023-11-29 13:54:16,875 [authorization.py:_prune_conn_handler()] - Trusted Connection Expired, IP: 127.0.0.1
+2023-11-29 14:57:18,017 [websockets.py:write_to_socket()] - Websocket closed while writing: 3902587792
+2023-11-29 14:57:22,872 [websockets.py:on_close()] - Websocket Closed: ID: 3902587792 Close Code: None, Close Reason: None, Pong Time Elapsed: 44.95
+2023-11-29 17:30:31,315 [app.py:log_request()] - 404 GET /api/connection (192.168.20.1) [No User] 5.20ms
+2023-11-29 17:30:31,320 [app.py:log_request()] - 404 POST /api/plugin/octopod (192.168.20.1) [No User] 15.14ms
+2023-11-29 19:39:27,872 [app.py:log_request()] - 101 GET /websocket (192.168.20.1) [_API_KEY_USER_] 2.19ms
+2023-11-29 19:39:27,872 [websockets.py:open()] - Websocket Opened: ID: 3903057168, Proxied: True, User Agent: Dart/3.1 (dart:io), Host Name: klipper.the-storms.net
+2023-11-29 19:39:41,322 [websockets.py:on_close()] - Websocket Closed: ID: 3903057168 Close Code: None, Close Reason: None, Pong Time Elapsed: 3.41
+2023-11-29 20:33:48,778 [app.py:log_request()] - 101 GET /websocket?token=UKQWUZHVBXVN4W37DFOETMPFRVWCA6K3 (192.168.20.1) [_TRUSTED_USER_] 2.65ms
+2023-11-29 20:33:48,779 [websockets.py:open()] - Websocket Opened: ID: 3902514896, Proxied: True, User Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36, Host Name: klipper.the-storms.net
+2023-11-29 20:33:48,816 [websockets.py:_handle_identify()] - Websocket 3902514896 Client Identified - Name: fluidd, Version: 1.26.3-79daaf0, Type: web
+2023-11-29 20:33:48,817 [file_manager.py:get_file_list()] - Updating File List <config>...
+2023-11-29 23:03:38,866 [websockets.py:write_to_socket()] - Websocket closed while writing: 3902514896
+2023-11-29 23:03:43,782 [websockets.py:on_close()] - Websocket Closed: ID: 3902514896 Close Code: None, Close Reason: None, Pong Time Elapsed: 44.95
+2023-11-29 23:06:21,884 [app.py:log_request()] - 101 GET /websocket?token=WVCH5TQHDWQ647PUUZEDYLRXNU4GA7XW (192.168.20.1) [_TRUSTED_USER_] 2.43ms
+2023-11-29 23:06:21,884 [websockets.py:open()] - Websocket Opened: ID: 3902557968, Proxied: True, User Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36, Host Name: klipper.the-storms.net
+2023-11-29 23:06:25,856 [websockets.py:_handle_identify()] - Websocket 3902557968 Client Identified - Name: fluidd, Version: 1.26.3-79daaf0, Type: web
+2023-11-29 23:06:25,857 [file_manager.py:get_file_list()] - Updating File List <config>...
+2023-11-29 23:07:11,961 [websockets.py:write_to_socket()] - Websocket closed while writing: 3902557968
+2023-11-29 23:07:16,889 [websockets.py:on_close()] - Websocket Closed: ID: 3902557968 Close Code: None, Close Reason: None, Pong Time Elapsed: 44.93
+2023-11-29 23:23:03,208 [app.py:log_request()] - 101 GET /websocket?token=KI4I2BYJY24SJVSAB4KMZJTWS5GC4XOI (192.168.20.1) [_TRUSTED_USER_] 2.17ms
+2023-11-29 23:23:03,208 [websockets.py:open()] - Websocket Opened: ID: 3902838640, Proxied: True, User Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36, Host Name: klipper.the-storms.net
+2023-11-29 23:23:03,327 [websockets.py:_handle_identify()] - Websocket 3902838640 Client Identified - Name: fluidd, Version: 1.26.3-79daaf0, Type: web
+2023-11-29 23:23:03,327 [file_manager.py:get_file_list()] - Updating File List <config>...
+2023-11-29 23:25:59,659 [app.py:prepare()] - Upload Request Received from 192.168.20.1
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7a0x0wAppxqvZzqu
+2023-11-29 23:25:59,670 [app.py:post()] - Processing Uploaded File: spoolman.cfg
+2023-11-29 23:25:59,678 [app.py:log_request()] - 201 POST /server/files/upload (192.168.20.1) [_TRUSTED_USER_] 20.25ms
+2023-11-29 23:40:30,879 [app.py:prepare()] - Upload Request Received from 192.168.20.1
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundarykBLOLGD5qypIiGlO
+2023-11-29 23:40:30,894 [app.py:post()] - Processing Uploaded File: moonraker.conf
+2023-11-29 23:40:30,903 [app.py:log_request()] - 201 POST /server/files/upload (192.168.20.1) [_TRUSTED_USER_] 25.22ms
+2023-11-29 23:40:31,093 [websockets.py:on_close()] - Websocket Closed: ID: 3903447440 Close Code: 1001, Close Reason: Server Shutdown, Pong Time Elapsed: 1.71
+2023-11-29 23:40:31,094 [websockets.py:on_close()] - Websocket Closed: ID: 3902514928 Close Code: 1000, Close Reason: None, Pong Time Elapsed: 0.21
+2023-11-29 23:40:31,112 [websockets.py:write_to_socket()] - Websocket closed while writing: 3902838640
+2023-11-29 23:40:31,184 [websockets.py:on_close()] - Websocket Closed: ID: 3902838640 Close Code: 1001, Close Reason: Server Shutdown, Pong Time Elapsed: 7.89
+2023-11-29 23:40:31,186 [klippy_connection.py:_on_connection_closed()] - Klippy Connection Removed
+2023-11-29 23:40:31,194 [database.py:close()] - Database statistics:
+
+announcements:
+psize: 4096
+depth: 0
+branch_pages: 0
+leaf_pages: 0
+overflow_pages: 0
+entries: 0
+authorized_users:
+psize: 4096
+depth: 1
+branch_pages: 0
+leaf_pages: 1
+overflow_pages: 0
+entries: 1
+fluidd:
+psize: 4096
+depth: 1
+branch_pages: 0
+leaf_pages: 1
+overflow_pages: 1
+entries: 6
+gcode_metadata:
+psize: 4096
+depth: 2
+branch_pages: 1
+leaf_pages: 13
+overflow_pages: 0
+entries: 36
+history:
+psize: 4096
+depth: 2
+branch_pages: 1
+leaf_pages: 18
+overflow_pages: 0
+entries: 52
+mainsail:
+psize: 4096
+depth: 1
+branch_pages: 0
+leaf_pages: 1
+overflow_pages: 0
+entries: 6
+mobileraker:
+psize: 4096
+depth: 1
+branch_pages: 0
+leaf_pages: 1
+overflow_pages: 1
+entries: 2
+moonraker:
+psize: 4096
+depth: 1
+branch_pages: 0
+leaf_pages: 1
+overflow_pages: 0
+entries: 7
+update_manager:
+psize: 4096
+depth: 2
+branch_pages: 1
+leaf_pages: 4
+overflow_pages: 2
+entries: 10
+webcams:
+psize: 4096
+depth: 1
+branch_pages: 0
+leaf_pages: 1
+overflow_pages: 0
+entries: 2
+2023-11-29 23:40:31,747 [server.py:main()] - Attempting Server Restart...
+2023-11-29 23:40:31,751 [confighelper.py:read_file()] - Configuration File '/home/astorm/printer_data/config/moonraker.conf' parsed, total size: 1945 B
+2023-11-29 23:40:31,751 [server.py:add_log_rollover_item()] - 
+#################### Moonraker Configuration ####################
+
+[server]
+host = 0.0.0.0
+port = 7125
+klippy_uds_address = /home/astorm/printer_data/comms/klippy.sock
+
+[authorization]
+trusted_clients = 
+	10.0.0.0/8
+	127.0.0.0/8
+	169.254.0.0/16
+	172.16.0.0/12
+	192.168.0.0/16
+	FE80::/10
+	::1/128
+cors_domains = 
+	*.lan
+	*.local
+	*://localhost
+	*://localhost:*
+	*://my.mainsail.xyz
+	*://app.fluidd.xyz
+
+[octoprint_compat]
+
+[spoolman]
+server = https://spoolman.the-storms.net
+sync_rate = 5
+
+[history]
+
+[update_manager]
+channel = dev
+refresh_interval = 168
+
+[update_manager mainsail-config]
+type = git_repo
+primary_branch = master
+path = ~/mainsail-config
+origin = https://github.com/mainsail-crew/mainsail-config.git
+managed_services = klipper
+
+[update_manager mainsail]
+type = web
+channel = stable
+repo = mainsail-crew/mainsail
+path = ~/mainsail
+
+[update_manager fluidd-config]
+type = git_repo
+primary_branch = master
+path = ~/fluidd-config
+origin = https://github.com/fluidd-core/fluidd-config.git
+managed_services = klipper
+
+[update_manager fluidd]
+type = web
+channel = stable
+repo = fluidd-core/fluidd
+path = ~/fluidd
+
+[update_manager mobileraker]
+type = git_repo
+path = /home/astorm/mobileraker_companion
+origin = https://github.com/Clon1998/mobileraker_companion.git
+primary_branch = main
+managed_services = mobileraker
+env = /home/astorm/mobileraker-env/bin/python
+requirements = scripts/mobileraker-requirements.txt
+install_script = scripts/install-mobileraker-companion.sh
+
+[update_manager crowsnest]
+type = git_repo
+path = ~/crowsnest
+origin = https://github.com/mainsail-crew/crowsnest.git
+managed_services = crowsnest
+install_script = tools/pkglist.sh
+
+[update_manager spyglass]
+type = git_repo
+channel = beta
+path = ~/spyglass
+origin = https://github.com/roamingthings/spyglass.git
+managed_services = spyglass
+
+#################################################################
+All Configuration Files:
+/home/astorm/printer_data/config/moonraker.conf
+#################################################################
+2023-11-29 23:40:31,753 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /server/logs/rollover
+2023-11-29 23:40:31,753 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.logs.rollover
+2023-11-29 23:40:31,753 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET) /server/info
+2023-11-29 23:40:31,753 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.info
+2023-11-29 23:40:31,753 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET) /server/config
+2023-11-29 23:40:31,753 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.config
+2023-11-29 23:40:31,753 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /server/restart
+2023-11-29 23:40:31,753 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.restart
+2023-11-29 23:40:31,755 [server.py:load_component()] - Component (dbus_manager) loaded
+2023-11-29 23:40:31,756 [server.py:add_log_rollover_item()] - Unsafe Shutdown Count: 7
+2023-11-29 23:40:31,762 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET) /server/database/list
+2023-11-29 23:40:31,762 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.database.list
+2023-11-29 23:40:31,762 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET POST DELETE) /server/database/item
+2023-11-29 23:40:31,762 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.database.get_item, server.database.post_item, server.database.delete_item
+2023-11-29 23:40:31,762 [server.py:load_component()] - Component (database) loaded
+2023-11-29 23:40:31,766 [file_manager.py:__init__()] - Using File System Observer: inotify
+2023-11-29 23:40:31,771 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET) /server/files/list
+2023-11-29 23:40:31,771 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.files.list
+2023-11-29 23:40:31,771 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET) /server/files/metadata
+2023-11-29 23:40:31,771 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.files.metadata
+2023-11-29 23:40:31,771 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /server/files/metascan
+2023-11-29 23:40:31,771 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.files.metascan
+2023-11-29 23:40:31,771 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET) /server/files/thumbnails
+2023-11-29 23:40:31,772 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.files.thumbnails
+2023-11-29 23:40:31,772 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET) /server/files/roots
+2023-11-29 23:40:31,772 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.files.roots
+2023-11-29 23:40:31,772 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET POST DELETE) /server/files/directory
+2023-11-29 23:40:31,772 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.files.get_directory, server.files.post_directory, server.files.delete_directory
+2023-11-29 23:40:31,772 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /server/files/move
+2023-11-29 23:40:31,772 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.files.move
+2023-11-29 23:40:31,772 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /server/files/copy
+2023-11-29 23:40:31,772 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.files.copy
+2023-11-29 23:40:31,772 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /server/files/zip
+2023-11-29 23:40:31,772 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.files.zip
+2023-11-29 23:40:31,772 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.files.delete_file
+2023-11-29 23:40:31,776 [server.py:load_component()] - Component (file_manager) loaded
+2023-11-29 23:40:31,777 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /printer/print/pause
+2023-11-29 23:40:31,777 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: printer.print.pause
+2023-11-29 23:40:31,777 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /printer/print/resume
+2023-11-29 23:40:31,778 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: printer.print.resume
+2023-11-29 23:40:31,778 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /printer/print/cancel
+2023-11-29 23:40:31,778 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: printer.print.cancel
+2023-11-29 23:40:31,778 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /printer/print/start
+2023-11-29 23:40:31,778 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: printer.print.start
+2023-11-29 23:40:31,778 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /printer/restart
+2023-11-29 23:40:31,778 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: printer.restart
+2023-11-29 23:40:31,778 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /printer/firmware_restart
+2023-11-29 23:40:31,778 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: printer.firmware_restart
+2023-11-29 23:40:31,778 [server.py:load_component()] - Component (klippy_apis) loaded
+2023-11-29 23:40:31,780 [server.py:load_component()] - Component (secrets) loaded
+2023-11-29 23:40:31,780 [server.py:load_component()] - Component (template) loaded
+2023-11-29 23:40:31,799 [server.py:add_log_rollover_item()] - 
+System Info:
+
+***python***
+  version: (3, 11, 2, 'final', 0)
+  version_string: 3.11.2 (main, Mar 13 2023, 12:18:29) [GCC 12.2.0]
+
+***cpu_info***
+  cpu_count: 4
+  bits: 32bit
+  processor: aarch64
+  cpu_desc: 
+  serial_number: 10000000d770db2e
+  hardware_desc: BCM2835
+  model: Raspberry Pi 4 Model B Rev 1.4
+  total_memory: 3884228
+  memory_units: kB
+
+***sd_info***
+  manufacturer_id: 12
+  manufacturer: Unknown
+  oem_id: 3456
+  product_name: SMTC 
+  product_revision: 1.0
+  serial_number: 14a1193a
+  manufacturer_date: 11/2021
+  capacity: 58.2 GiB
+  total_bytes: 62534975488
+
+***distribution***
+  name: Raspbian GNU/Linux 12 (bookworm)
+  id: raspbian
+  version: 12
+  version_parts: {'major': '12', 'minor': '', 'build_number': ''}
+  like: debian
+  codename: bookworm
+  release_info: {}
+
+***virtualization***
+  virt_type: none
+  virt_identifier: none
+
+***network***
+
+***canbus***
+
+***Allowed Services***
+  klipper_mcu
+  webcamd
+  MoonCord
+  KlipperScreen
+  moonraker-telegram-bot
+  moonraker-obico
+  sonar
+  crowsnest
+  octoeverywhere
+  ratos-configurator
+  mobileraker
+  spyglass
+2023-11-29 23:40:31,799 [server.py:load_component()] - Component (shell_command) loaded
+2023-11-29 23:40:31,799 [machine.py:__init__()] - Using System Provider: systemd_dbus
+2023-11-29 23:40:31,799 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /machine/reboot
+2023-11-29 23:40:31,799 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: machine.reboot
+2023-11-29 23:40:31,800 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /machine/shutdown
+2023-11-29 23:40:31,800 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: machine.shutdown
+2023-11-29 23:40:31,800 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /machine/services/restart
+2023-11-29 23:40:31,800 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: machine.services.restart
+2023-11-29 23:40:31,800 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /machine/services/stop
+2023-11-29 23:40:31,800 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: machine.services.stop
+2023-11-29 23:40:31,800 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /machine/services/start
+2023-11-29 23:40:31,800 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: machine.services.start
+2023-11-29 23:40:31,800 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET) /machine/system_info
+2023-11-29 23:40:31,800 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: machine.system_info
+2023-11-29 23:40:31,800 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET) /machine/sudo/info
+2023-11-29 23:40:31,800 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: machine.sudo.info
+2023-11-29 23:40:31,800 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /machine/sudo/password
+2023-11-29 23:40:31,800 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: machine.sudo.password
+2023-11-29 23:40:31,801 [server.py:load_component()] - Component (machine) loaded
+2023-11-29 23:40:31,801 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET) /server/temperature_store
+2023-11-29 23:40:31,801 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.temperature_store
+2023-11-29 23:40:31,801 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET) /server/gcode_store
+2023-11-29 23:40:31,801 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.gcode_store
+2023-11-29 23:40:31,801 [server.py:load_component()] - Component (data_store) loaded
+2023-11-29 23:40:31,802 [proc_stats.py:__init__()] - Detected 'vcgencmd', throttle checking enabled
+2023-11-29 23:40:31,802 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET) /machine/proc_stats
+2023-11-29 23:40:31,802 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: machine.proc_stats
+2023-11-29 23:40:31,802 [server.py:load_component()] - Component (proc_stats) loaded
+2023-11-29 23:40:31,802 [server.py:load_component()] - Component (job_state) loaded
+2023-11-29 23:40:31,802 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST DELETE) /server/job_queue/job
+2023-11-29 23:40:31,803 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.job_queue.post_job, server.job_queue.delete_job
+2023-11-29 23:40:31,803 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /server/job_queue/pause
+2023-11-29 23:40:31,803 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.job_queue.pause
+2023-11-29 23:40:31,803 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /server/job_queue/start
+2023-11-29 23:40:31,803 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.job_queue.start
+2023-11-29 23:40:31,803 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET) /server/job_queue/status
+2023-11-29 23:40:31,803 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.job_queue.status
+2023-11-29 23:40:31,803 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /server/job_queue/jump
+2023-11-29 23:40:31,803 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.job_queue.jump
+2023-11-29 23:40:31,803 [server.py:load_component()] - Component (job_queue) loaded
+2023-11-29 23:40:31,803 [server.py:load_component()] - Component (http_client) loaded
+2023-11-29 23:40:31,804 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET) /server/announcements/list
+2023-11-29 23:40:31,804 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.announcements.list
+2023-11-29 23:40:31,804 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /server/announcements/dismiss
+2023-11-29 23:40:31,804 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.announcements.dismiss
+2023-11-29 23:40:31,804 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /server/announcements/update
+2023-11-29 23:40:31,804 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.announcements.update
+2023-11-29 23:40:31,804 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST DELETE) /server/announcements/feed
+2023-11-29 23:40:31,804 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.announcements.post_feed, server.announcements.delete_feed
+2023-11-29 23:40:31,804 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET) /server/announcements/feeds
+2023-11-29 23:40:31,804 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.announcements.feeds
+2023-11-29 23:40:31,804 [server.py:load_component()] - Component (announcements) loaded
+2023-11-29 23:40:31,804 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET) /server/webcams/list
+2023-11-29 23:40:31,805 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.webcams.list
+2023-11-29 23:40:31,805 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET POST DELETE) /server/webcams/item
+2023-11-29 23:40:31,805 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.webcams.get_item, server.webcams.post_item, server.webcams.delete_item
+2023-11-29 23:40:31,805 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /server/webcams/test
+2023-11-29 23:40:31,805 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.webcams.test
+2023-11-29 23:40:31,805 [server.py:load_component()] - Component (webcam) loaded
+2023-11-29 23:40:31,805 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: connection.register_remote_method
+2023-11-29 23:40:31,805 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: connection.send_event
+2023-11-29 23:40:31,805 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET) /server/extensions/list
+2023-11-29 23:40:31,805 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.extensions.list
+2023-11-29 23:40:31,805 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /server/extensions/request
+2023-11-29 23:40:31,805 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.extensions.request
+2023-11-29 23:40:31,805 [server.py:load_component()] - Component (extensions) loaded
+2023-11-29 23:40:31,806 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET) /api/version
+2023-11-29 23:40:31,806 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET) /api/server
+2023-11-29 23:40:31,806 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /api/login
+2023-11-29 23:40:31,806 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET) /api/currentuser
+2023-11-29 23:40:31,806 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET) /api/settings
+2023-11-29 23:40:31,806 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET) /api/job
+2023-11-29 23:40:31,806 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET) /api/printer
+2023-11-29 23:40:31,806 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /api/printer/command
+2023-11-29 23:40:31,806 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET) /api/printerprofiles
+2023-11-29 23:40:31,806 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /api/files/moonraker/(?P<relative_path>.+)
+2023-11-29 23:40:31,807 [server.py:load_component()] - Component (octoprint_compat) loaded
+2023-11-29 23:40:31,815 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET POST) /server/spoolman/spool_id
+2023-11-29 23:40:31,815 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.spoolman.get_spool_id, server.spoolman.post_spool_id
+2023-11-29 23:40:31,815 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /server/spoolman/proxy
+2023-11-29 23:40:31,815 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.spoolman.proxy
+2023-11-29 23:40:31,815 [server.py:load_component()] - Component (spoolman) loaded
+2023-11-29 23:40:31,818 [base_deploy.py:log_info()] - Git Repo moonraker: Detected virtualenv: /home/astorm/moonraker-env
+2023-11-29 23:40:31,821 [base_deploy.py:log_info()] - Git Repo klipper: Detected virtualenv: /home/astorm/klippy-env
+2023-11-29 23:40:31,826 [base_deploy.py:log_info()] - Git Repo mobileraker: Option 'env' is deprecated, use 'virtualenv' instead.
+2023-11-29 23:40:31,827 [base_deploy.py:log_info()] - Git Repo mobileraker: Detected virtualenv: /home/astorm/mobileraker-env
+2023-11-29 23:40:31,831 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /machine/update/moonraker
+2023-11-29 23:40:31,831 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: machine.update.moonraker
+2023-11-29 23:40:31,831 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /machine/update/klipper
+2023-11-29 23:40:31,831 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: machine.update.klipper
+2023-11-29 23:40:31,831 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /machine/update/system
+2023-11-29 23:40:31,831 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: machine.update.system
+2023-11-29 23:40:31,831 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /machine/update/client
+2023-11-29 23:40:31,831 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: machine.update.client
+2023-11-29 23:40:31,831 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /machine/update/full
+2023-11-29 23:40:31,831 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: machine.update.full
+2023-11-29 23:40:31,832 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET) /machine/update/status
+2023-11-29 23:40:31,832 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: machine.update.status
+2023-11-29 23:40:31,832 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /machine/update/refresh
+2023-11-29 23:40:31,832 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: machine.update.refresh
+2023-11-29 23:40:31,832 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /machine/update/recover
+2023-11-29 23:40:31,832 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: machine.update.recover
+2023-11-29 23:40:31,832 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /machine/update/rollback
+2023-11-29 23:40:31,832 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: machine.update.rollback
+2023-11-29 23:40:31,832 [server.py:load_component()] - Component (update_manager) loaded
+2023-11-29 23:40:31,834 [authorization.py:__init__()] - Authorization Configuration Loaded
+Trusted Clients:
+10.0.0.0/8
+127.0.0.0/8
+169.254.0.0/16
+172.16.0.0/12
+192.168.0.0/16
+fe80::/10
+::1/128
+CORS Domains:
+.*\.lan
+.*\.local
+.*://localhost
+.*://localhost:.*
+.*://my\.mainsail\.xyz
+.*://app\.fluidd\.xyz
+2023-11-29 23:40:31,834 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /access/login
+2023-11-29 23:40:31,834 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: access.login
+2023-11-29 23:40:31,834 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /access/logout
+2023-11-29 23:40:31,834 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: access.logout
+2023-11-29 23:40:31,834 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /access/refresh_jwt
+2023-11-29 23:40:31,834 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: access.refresh_jwt
+2023-11-29 23:40:31,834 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET POST DELETE) /access/user
+2023-11-29 23:40:31,835 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: access.get_user, access.post_user, access.delete_user
+2023-11-29 23:40:31,835 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET) /access/users/list
+2023-11-29 23:40:31,835 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: access.users.list
+2023-11-29 23:40:31,835 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /access/user/password
+2023-11-29 23:40:31,835 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: access.user.password
+2023-11-29 23:40:31,835 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET POST) /access/api_key
+2023-11-29 23:40:31,835 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: access.get_api_key, access.post_api_key
+2023-11-29 23:40:31,835 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET) /access/oneshot_token
+2023-11-29 23:40:31,835 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: access.oneshot_token
+2023-11-29 23:40:31,835 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET) /access/info
+2023-11-29 23:40:31,835 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: access.info
+2023-11-29 23:40:31,835 [server.py:load_component()] - Component (authorization) loaded
+2023-11-29 23:40:31,836 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET DELETE) /server/history/job
+2023-11-29 23:40:31,836 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.history.get_job, server.history.delete_job
+2023-11-29 23:40:31,836 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET) /server/history/list
+2023-11-29 23:40:31,836 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.history.list
+2023-11-29 23:40:31,836 [app.py:register_local_handler()] - Registering HTTP Endpoint: (GET) /server/history/totals
+2023-11-29 23:40:31,836 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.history.totals
+2023-11-29 23:40:31,836 [app.py:register_local_handler()] - Registering HTTP Endpoint: (POST) /server/history/reset_totals
+2023-11-29 23:40:31,836 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: server.history.reset_totals
+2023-11-29 23:40:31,837 [server.py:load_component()] - Component (history) loaded
+2023-11-29 23:40:31,840 [server.py:_initialize_component()] - Performing Component Post Init: [dbus_manager]
+2023-11-29 23:40:31,851 [server.py:_initialize_component()] - Performing Component Post Init: [file_manager]
+2023-11-29 23:40:31,940 [server.py:_initialize_component()] - Performing Component Post Init: [machine]
+2023-11-29 23:40:31,940 [machine.py:validation_init()] - Installation version in database up to date
+2023-11-29 23:40:32,331 [machine.py:check_virt_status()] - No Virtualization Detected
+2023-11-29 23:40:32,338 [machine.py:_find_public_ip()] - Detected Local IP: 192.168.20.5
+2023-11-29 23:40:32,339 [webcam.py:_set_default_host_ip()] - Default public webcam address set: http://192.168.20.5
+2023-11-29 23:40:32,382 [server.py:add_log_rollover_item()] - 
+Systemd unit moonraker.service:
+unit_name: moonraker.service
+is_default: True
+manager: systemd
+Properties:
+**Requires=['sysinit.target', 'system.slice', '-.mount', 'network-online.target']
+**After=['systemd-journald.socket', 'network-online.target', 'sysinit.target', 'system.slice', '-.mount', 'basic.target']
+**SupplementaryGroups=['moonraker-admin']
+**EnvironmentFiles=/home/astorm/printer_data/systemd/moonraker.env
+**ExecStart=/home/astorm/moonraker-env/bin/python $MOONRAKER_ARGS
+**WorkingDirectory=/home/astorm/moonraker
+**FragmentPath=/etc/systemd/system/moonraker.service
+**Description=API Server for Klipper SV1
+**User=astorm
+2023-11-29 23:40:32,383 [server.py:_initialize_component()] - Performing Component Post Init: [proc_stats]
+2023-11-29 23:40:32,383 [server.py:_initialize_component()] - Performing Component Post Init: [announcements]
+2023-11-29 23:40:32,384 [server.py:_initialize_component()] - Performing Component Post Init: [webcam]
+2023-11-29 23:40:32,384 [webcam.py:_set_default_host_ip()] - Default public webcam address set: http://192.168.20.5
+2023-11-29 23:40:32,385 [server.py:_initialize_component()] - Performing Component Post Init: [klippy_connection]
+2023-11-29 23:40:32,385 [server.py:add_log_rollover_item()] - 
+Systemd unit klipper.service:
+unit_name: klipper.service
+is_default: True
+manager: systemd
+Properties:
+**Requires=['sysinit.target', 'system.slice', '-.mount']
+**After=['-.mount', 'basic.target', 'network-online.target', 'systemd-journald.socket', 'sysinit.target', 'system.slice']
+**SupplementaryGroups=[]
+**EnvironmentFiles=/home/astorm/printer_data/systemd/klipper.env
+**ExecStart=/home/astorm/klippy-env/bin/python $KLIPPER_ARGS
+**WorkingDirectory=/home/astorm/klipper
+**FragmentPath=/etc/systemd/system/klipper.service
+**Description=Klipper 3D Printer Firmware SV1
+**User=astorm
+2023-11-29 23:40:32,385 [server.py:_initialize_component()] - Performing Component Post Init: [spoolman]
+2023-11-29 23:40:32,386 [server.py:_initialize_component()] - Performing Component Post Init: [update_manager]
+2023-11-29 23:40:32,387 [server.py:_initialize_component()] - Performing Component Post Init: [authorization]
+2023-11-29 23:40:32,632 [base_deploy.py:log_info()] - PackageDeploy: PackageKit Provider Configured
+2023-11-29 23:40:33,151 [git_deploy.py:log_repo_info()] - Git Repo moonraker Detected:
+Owner: Arksine
+Repository Name: moonraker
+Path: /home/astorm/moonraker
+Remote: origin
+Branch: master
+Remote URL: https://github.com/Arksine/moonraker.git
+Recovery URL: https://github.com/Arksine/moonraker.git
+Current Commit SHA: dddd968f82bf31155e295c170ebcce060d8d2cf9
+Upstream Commit SHA: fb15b2a3de1ac203a8bf2a700b08c649d23cd4a0
+Current Version: v0.8.0-202-gdddd968f
+Upstream Version: v0.8.0-204-gfb15b2a3
+Rollback Commit: 975011d19078c209ff5175698962ab12c10b1a07
+Rollback Branch: master
+Rollback Version: v0.8.0-197-g975011d1
+Is Dirty: False
+Is Detached: False
+Is Shallow: False
+Commits Behind Count: 2
+Diverged: False
+2023-11-29 23:40:33,666 [git_deploy.py:log_repo_info()] - Git Repo klipper Detected:
+Owner: Klipper3d
+Repository Name: klipper
+Path: /home/astorm/klipper
+Remote: origin
+Branch: master
+Remote URL: https://github.com/Klipper3d/klipper
+Recovery URL: https://github.com/Klipper3d/klipper
+Current Commit SHA: 187cc2f1b89e3870d694f8db6a64b116992106b7
+Upstream Commit SHA: 38221df83ada0a1a9731b18b0226a02726b1c236
+Current Version: v0.12.0-8-g187cc2f1
+Upstream Version: v0.12.0-12-g38221df8
+Rollback Commit: 74473322e550e8ca1d7a9c513ea3a909b4845126
+Rollback Branch: master
+Rollback Version: v0.12.0-1-g74473322
+Is Dirty: False
+Is Detached: False
+Is Shallow: False
+Commits Behind Count: 4
+Diverged: False
+2023-11-29 23:40:34,179 [git_deploy.py:log_repo_info()] - Git Repo mainsail-config Detected:
+Owner: mainsail-crew
+Repository Name: mainsail-config
+Path: /home/astorm/mainsail-config
+Remote: origin
+Branch: master
+Remote URL: https://github.com/mainsail-crew/mainsail-config.git
+Recovery URL: https://github.com/mainsail-crew/mainsail-config.git
+Current Commit SHA: 76a9999986b03abb3aed272dc0a818f13a18ea7e
+Upstream Commit SHA: 76a9999986b03abb3aed272dc0a818f13a18ea7e
+Current Version: v1.1.0-1-g76a99999
+Upstream Version: v1.1.0-1-g76a99999
+Rollback Commit: 76a9999986b03abb3aed272dc0a818f13a18ea7e
+Rollback Branch: master
+Rollback Version: v1.1.0-1-g76a99999
+Is Dirty: False
+Is Detached: False
+Is Shallow: False
+Commits Behind Count: 0
+Diverged: False
+2023-11-29 23:40:34,182 [web_deploy.py:_log_client_info()] - Web Client mainsail Detected:
+Repo: mainsail-crew/mainsail
+Channel: stable
+Path: /home/astorm/mainsail
+Local Version: v2.8.0
+Remote Version: v2.8.0
+Valid: True
+Fallback Client Detected: False
+Pre-release: False
+Download Url: https://github.com/mainsail-crew/mainsail/releases/download/v2.8.0/mainsail.zip
+Download Size: 2147663
+Content Type: application/zip
+Rollback Version: v2.8.0
+Rollback Repo: mainsail-crew/mainsail
+2023-11-29 23:40:34,694 [git_deploy.py:log_repo_info()] - Git Repo fluidd-config Detected:
+Owner: fluidd-core
+Repository Name: fluidd-config
+Path: /home/astorm/fluidd-config
+Remote: origin
+Branch: master
+Remote URL: https://github.com/fluidd-core/fluidd-config.git
+Recovery URL: https://github.com/fluidd-core/fluidd-config.git
+Current Commit SHA: d44ec292b776131f892ab1650eaab89e14d2199f
+Upstream Commit SHA: d44ec292b776131f892ab1650eaab89e14d2199f
+Current Version: v0.0.0-10-gd44ec292-inferred
+Upstream Version: v0.0.0-10-inferred
+Rollback Commit: d44ec292b776131f892ab1650eaab89e14d2199f
+Rollback Branch: master
+Rollback Version: v0.0.0-10-gd44ec292-inferred
+Is Dirty: False
+Is Detached: False
+Is Shallow: False
+Commits Behind Count: 0
+Diverged: False
+2023-11-29 23:40:34,697 [web_deploy.py:_log_client_info()] - Web Client fluidd Detected:
+Repo: fluidd-core/fluidd
+Channel: stable
+Path: /home/astorm/fluidd
+Local Version: v1.26.3
+Remote Version: v1.26.3
+Valid: True
+Fallback Client Detected: False
+Pre-release: False
+Download Url: https://github.com/fluidd-core/fluidd/releases/download/v1.26.3/fluidd.zip
+Download Size: 3547771
+Content Type: application/zip
+Rollback Version: v1.26.2
+Rollback Repo: fluidd-core/fluidd
+2023-11-29 23:40:35,209 [git_deploy.py:log_repo_info()] - Git Repo mobileraker Detected:
+Owner: Clon1998
+Repository Name: mobileraker_companion
+Path: /home/astorm/mobileraker_companion
+Remote: origin
+Branch: main
+Remote URL: https://github.com/Clon1998/mobileraker_companion.git
+Recovery URL: https://github.com/Clon1998/mobileraker_companion.git
+Current Commit SHA: 81ae9a04fca856969c2330721d2effac9014625a
+Upstream Commit SHA: 81ae9a04fca856969c2330721d2effac9014625a
+Current Version: v0.4.0-31-g81ae9a04
+Upstream Version: v0.4.0-31-g81ae9a04
+Rollback Commit: 5a4cae4aa8fe5edf5dbe7a61aa9100041b73d680
+Rollback Branch: main
+Rollback Version: v0.4.0-29-g5a4cae4a
+Is Dirty: False
+Is Detached: False
+Is Shallow: False
+Commits Behind Count: 0
+Diverged: False
+2023-11-29 23:40:35,722 [git_deploy.py:log_repo_info()] - Git Repo crowsnest Detected:
+Owner: mainsail-crew
+Repository Name: crowsnest
+Path: /home/astorm/crowsnest
+Remote: origin
+Branch: master
+Remote URL: https://github.com/mainsail-crew/crowsnest.git
+Recovery URL: https://github.com/mainsail-crew/crowsnest.git
+Current Commit SHA: 380c1776207bc8d69f18daa651413e01fb879c74
+Upstream Commit SHA: f7ac6aa298143f0019eae9b2b2be8039196ebeda
+Current Version: v4.1.0-1-g380c1776
+Upstream Version: v4.1.1-1-gf7ac6aa2
+Rollback Commit: 4050a3bcf846f2c97142f2569bdf3c9cabbd6f54
+Rollback Branch: master
+Rollback Version: v4.0.5-1-g4050a3bc
+Is Dirty: False
+Is Detached: False
+Is Shallow: False
+Commits Behind Count: 8
+Diverged: False
+2023-11-29 23:40:36,241 [git_deploy.py:log_repo_info()] - Git Repo spyglass Detected:
+Owner: roamingthings
+Repository Name: spyglass
+Path: /home/astorm/spyglass
+Remote: origin
+Branch: main
+Remote URL: https://github.com/roamingthings/spyglass
+Recovery URL: https://github.com/roamingthings/spyglass
+Current Commit SHA: 0ff7168fdfe84ec09017cc8804c82005306fa24a
+Upstream Commit SHA: 0ff7168fdfe84ec09017cc8804c82005306fa24a
+Current Version: 0.13.0-2-g0ff7168f
+Upstream Version: 0.13.0-2-g0ff7168f
+Rollback Commit: 0ff7168fdfe84ec09017cc8804c82005306fa24a
+Rollback Branch: main
+Rollback Version: 0.13.0-2-g0ff7168f
+Is Dirty: False
+Is Detached: False
+Is Shallow: False
+Commits Behind Count: 0
+Diverged: False
+Repo Warnings:
+  Repo not on offical remote/branch, expected: origin/master, detected: origin/main
+2023-11-29 23:40:36,242 [base_deploy.py:log_info()] - PackageKit: Next refresh in: 6 Days, 13 Hours, 18 Minutes, 33 Seconds
+2023-11-29 23:40:36,242 [base_deploy.py:log_info()] - Git Repo moonraker: Next refresh in: 6 Days, 13 Hours, 18 Minutes, 35 Seconds
+2023-11-29 23:40:36,242 [base_deploy.py:log_info()] - Git Repo klipper: Next refresh in: 6 Days, 13 Hours, 18 Minutes, 36 Seconds
+2023-11-29 23:40:36,242 [base_deploy.py:log_info()] - Git Repo mainsail-config: Next refresh in: 6 Days, 13 Hours, 18 Minutes, 37 Seconds
+2023-11-29 23:40:36,242 [base_deploy.py:log_info()] - Web Client mainsail: Next refresh in: 6 Days, 13 Hours, 18 Minutes, 37 Seconds
+2023-11-29 23:40:36,242 [base_deploy.py:log_info()] - Git Repo fluidd-config: Next refresh in: 6 Days, 13 Hours, 18 Minutes, 37 Seconds
+2023-11-29 23:40:36,243 [base_deploy.py:log_info()] - Web Client fluidd: Next refresh in: 6 Days, 13 Hours, 18 Minutes, 38 Seconds
+2023-11-29 23:40:36,243 [base_deploy.py:log_info()] - Git Repo mobileraker: Next refresh in: 6 Days, 13 Hours, 18 Minutes, 38 Seconds
+2023-11-29 23:40:36,243 [base_deploy.py:log_info()] - Git Repo crowsnest: Next refresh in: 6 Days, 13 Hours, 18 Minutes, 39 Seconds
+2023-11-29 23:40:36,243 [base_deploy.py:log_info()] - Git Repo spyglass: Next refresh in: 6 Days, 13 Hours, 18 Minutes, 39 Seconds
+2023-11-29 23:40:36,247 [confighelper.py:create_backup()] - Backing up last working configuration to '/home/astorm/printer_data/config/.moonraker.conf.bkp'
+2023-11-29 23:40:36,253 [extensions.py:start_unix_server()] - Creating Unix Domain Socket at '/home/astorm/printer_data/comms/moonraker.sock'
+2023-11-29 23:40:36,254 [server.py:start_server()] - Starting Moonraker on (0.0.0.0, 7125), Hostname: klipper
+2023-11-29 23:40:36,256 [app.py:listen()] - SSL Certificate/Key not configured, aborting HTTPS Server startup
+2023-11-29 23:40:36,509 [klippy_connection.py:_do_connect()] - Klippy Connection Established
+2023-11-29 23:40:36,854 [server.py:add_log_rollover_item()] - Klipper Version: v0.12.0-8-g187cc2f1
+2023-11-29 23:40:36,857 [app.py:register_remote_handler()] - Registering HTTP endpoint: (GET POST) /printer/info
+2023-11-29 23:40:36,858 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: printer.info
+2023-11-29 23:40:36,858 [app.py:register_remote_handler()] - Registering HTTP endpoint: (GET POST) /printer/emergency_stop
+2023-11-29 23:40:36,858 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: printer.emergency_stop
+2023-11-29 23:40:36,858 [app.py:register_remote_handler()] - Registering HTTP endpoint: (GET POST) /printer/gcode/help
+2023-11-29 23:40:36,858 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: printer.gcode.help
+2023-11-29 23:40:36,858 [app.py:register_remote_handler()] - Registering HTTP endpoint: (GET POST) /printer/gcode/script
+2023-11-29 23:40:36,858 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: printer.gcode.script
+2023-11-29 23:40:36,858 [app.py:register_remote_handler()] - Registering HTTP endpoint: (GET POST) /printer/gcode/restart
+2023-11-29 23:40:36,858 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: printer.gcode.restart
+2023-11-29 23:40:36,858 [app.py:register_remote_handler()] - Registering HTTP endpoint: (GET POST) /printer/gcode/firmware_restart
+2023-11-29 23:40:36,858 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: printer.gcode.firmware_restart
+2023-11-29 23:40:36,858 [app.py:register_remote_handler()] - Registering HTTP endpoint: (GET POST) /printer/objects/list
+2023-11-29 23:40:36,858 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: printer.objects.list
+2023-11-29 23:40:36,858 [app.py:register_remote_handler()] - Registering HTTP endpoint: (GET POST) /printer/objects/query
+2023-11-29 23:40:36,858 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: printer.objects.query
+2023-11-29 23:40:36,859 [app.py:register_remote_handler()] - Registering HTTP endpoint: (GET POST) /printer/objects/subscribe
+2023-11-29 23:40:36,859 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: printer.objects.subscribe
+2023-11-29 23:40:36,859 [app.py:register_remote_handler()] - Registering HTTP endpoint: (GET POST) /printer/pause_resume/cancel
+2023-11-29 23:40:36,859 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: printer.pause_resume.cancel
+2023-11-29 23:40:36,859 [app.py:register_remote_handler()] - Registering HTTP endpoint: (GET POST) /printer/pause_resume/pause
+2023-11-29 23:40:36,859 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: printer.pause_resume.pause
+2023-11-29 23:40:36,859 [app.py:register_remote_handler()] - Registering HTTP endpoint: (GET POST) /printer/pause_resume/resume
+2023-11-29 23:40:36,859 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: printer.pause_resume.resume
+2023-11-29 23:40:36,859 [app.py:register_remote_handler()] - Registering HTTP endpoint: (GET POST) /printer/motion_report/dump_stepper
+2023-11-29 23:40:36,859 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: printer.motion_report.dump_stepper
+2023-11-29 23:40:36,859 [app.py:register_remote_handler()] - Registering HTTP endpoint: (GET POST) /printer/query_endstops/status
+2023-11-29 23:40:36,859 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: printer.query_endstops.status
+2023-11-29 23:40:36,859 [app.py:register_remote_handler()] - Registering HTTP endpoint: (GET POST) /printer/motion_report/dump_trapq
+2023-11-29 23:40:36,859 [websockets.py:register_api_handler()] - Registering Websocket JSON-RPC methods: printer.motion_report.dump_trapq
+2023-11-29 23:40:36,861 [klippy_connection.py:_request_initial_subscriptions()] - Webhooks Subscribed
+2023-11-29 23:40:36,862 [klippy_connection.py:_request_initial_subscriptions()] - GCode Output Subscribed
+2023-11-29 23:40:37,111 [job_state.py:_handle_started()] - Job state initialized: standby
+2023-11-29 23:40:37,370 [klippy_connection.py:_check_ready()] - Klippy ready
+2023-11-29 23:40:37,734 [authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 192.168.20.1
+2023-11-29 23:40:37,863 [data_store.py:_init_sensors()] - Configuring available sensors: ['heater_bed', 'temperature_sensor MCU', 'temperature_sensor Pi', 'extruder']
+2023-11-29 23:40:37,943 [app.py:log_request()] - 101 GET /websocket?token=32N5JVNTA6Z2CEZPTJDAP6GFD32DKWR7 (192.168.20.1) [_TRUSTED_USER_] 1.32ms
+2023-11-29 23:40:37,943 [websockets.py:open()] - Websocket Opened: ID: 3873342960, Proxied: True, User Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36, Host Name: klipper.the-storms.net
+2023-11-29 23:40:38,046 [websockets.py:_handle_identify()] - Websocket 3873342960 Client Identified - Name: fluidd, Version: 1.26.3-79daaf0, Type: web
+2023-11-29 23:40:38,046 [file_manager.py:get_file_list()] - Updating File List <config>...
+2023-11-29 23:40:38,432 [authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 127.0.0.1
+2023-11-29 23:40:38,433 [app.py:log_request()] - 101 GET /websocket (127.0.0.1) [_TRUSTED_USER_] 1.33ms
+2023-11-29 23:40:38,433 [websockets.py:open()] - Websocket Opened: ID: 3873304240, Proxied: False, User Agent: Python/3.11 websockets/10.1, Host Name: 127.0.0.1
+2023-11-29 23:40:40,877 [authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 192.168.20.10
+2023-11-29 23:40:41,332 [app.py:log_request()] - 101 GET /websocket?token=YB523AFRONOV5D37GNRCNFT22M6CMAKY (127.0.0.1) [_TRUSTED_USER_] 1.27ms
+2023-11-29 23:40:41,332 [websockets.py:open()] - Websocket Opened: ID: 3902465104, Proxied: False, User Agent: , Host Name: 127.0.0.1
+2023-11-29 23:40:41,721 [file_manager.py:get_file_list()] - Updating File List <gcodes>...
+2023-11-29 23:43:43,089 [app.py:prepare()] - Upload Request Received from 192.168.20.1
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryChHQn60XAbm5xNS2
+2023-11-29 23:43:43,099 [app.py:post()] - Processing Uploaded File: printer.cfg
+2023-11-29 23:43:43,104 [app.py:log_request()] - 201 POST /server/files/upload (192.168.20.1) [_TRUSTED_USER_] 15.52ms
+2023-11-29 23:43:44,307 [klippy_connection.py:_on_connection_closed()] - Klippy Connection Removed
+2023-11-29 23:43:44,619 [common.py:build_error()] - JSON-RPC Request Error - Requested Method: printer.info, Code: 503, Message: Klippy Host not connected
+2023-11-29 23:43:45,565 [klippy_connection.py:_do_connect()] - Klippy Connection Established
+2023-11-29 23:43:47,088 [klippy_connection.py:_request_initial_subscriptions()] - Webhooks Subscribed
+2023-11-29 23:43:47,089 [klippy_connection.py:_request_initial_subscriptions()] - GCode Output Subscribed
+2023-11-29 23:43:47,339 [job_state.py:_handle_started()] - Job state initialized: standby
+2023-11-29 23:43:47,617 [klippy_connection.py:_check_ready()] - Klippy ready
+2023-11-29 23:43:47,883 [file_manager.py:get_file_list()] - Updating File List <gcodes>...
+2023-11-29 23:43:48,344 [data_store.py:_init_sensors()] - Configuring available sensors: ['heater_bed', 'temperature_sensor MCU', 'temperature_sensor Pi', 'extruder']
+2023-11-29 23:44:21,792 [app.py:prepare()] - Upload Request Received from 192.168.20.1
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary3mzybkWEINLmaziA
+2023-11-29 23:44:21,803 [app.py:post()] - Processing Uploaded File: spoolman.cfg
+2023-11-29 23:44:21,812 [app.py:log_request()] - 201 POST /server/files/upload (192.168.20.1) [_TRUSTED_USER_] 20.43ms
+2023-11-29 23:44:23,537 [klippy_connection.py:_on_connection_closed()] - Klippy Connection Removed
+2023-11-29 23:44:23,740 [common.py:build_error()] - JSON-RPC Request Error - Requested Method: printer.info, Code: 503, Message: Klippy Host not connected
+2023-11-29 23:44:24,796 [klippy_connection.py:_do_connect()] - Klippy Connection Established
+2023-11-29 23:44:26,332 [klippy_connection.py:_request_initial_subscriptions()] - Webhooks Subscribed
+2023-11-29 23:44:26,333 [klippy_connection.py:_request_initial_subscriptions()] - GCode Output Subscribed
+2023-11-29 23:44:26,583 [job_state.py:_handle_started()] - Job state initialized: standby
+2023-11-29 23:44:26,842 [klippy_connection.py:_check_ready()] - Klippy ready
+2023-11-29 23:44:27,337 [data_store.py:_init_sensors()] - Configuring available sensors: ['heater_bed', 'temperature_sensor MCU', 'temperature_sensor Pi', 'extruder']
+2023-11-29 23:44:27,873 [file_manager.py:get_file_list()] - Updating File List <gcodes>...
+2023-11-29 23:59:03,164 [spoolman.py:set_active_spool()] - Setting active spool to: 1
+2023-11-29 23:59:29,880 [spoolman.py:set_active_spool()] - Setting active spool to: None
+2023-11-29 23:59:44,213 [spoolman.py:set_active_spool()] - Setting active spool to: 1
+2023-11-29 23:59:51,174 [spoolman.py:set_active_spool()] - Setting active spool to: None

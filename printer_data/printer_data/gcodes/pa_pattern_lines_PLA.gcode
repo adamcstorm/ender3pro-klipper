@@ -1,0 +1,578 @@
+; ### Klipper Pressure Advance Calibration Pattern ###
+; -------------------------------------------
+;
+; Printer: printer name
+; Filament: filament name
+; Created: Mon Nov 20 2023 12:11:00 GMT-0600 (Central Standard Time)
+;
+; Settings Printer:
+; Filament Diameter = 1.75 mm
+; Nozzle Diameter = 0.4 mm
+; Start G-code = ; START_PRINT BED_TEMP=60 EXTRUDER_TEMP=210
+; 
+; End G-code = ; END_PRINT
+; 
+; Retraction Distance = 0.8 mm
+; Layer Height = 0.3 mm
+; Extruder Name = extruder 
+; Fan Speed = 0 %
+; Z-axis Offset = 0 mm
+;
+; Settings Print Bed:
+; Bed Shape = Rect
+; Bed Size X = 235 mm
+; Bed Size Y = 235 mm
+; Origin Bed Center = false
+;
+; Settings Speed:
+; Slow Printing Speed = 300 mm/min
+; Fast Printing Speed = 7200 mm/min
+; Movement Speed = 15000 mm/min
+; Retract Speed = 2700 mm/min
+; Unretract Speed = 2700 mm/min
+; Printing Acceleration = 2000 mm/s^2
+;
+; Settings Pattern:
+; Starting Value Factor = 0
+; Ending Value Factor = 0.1
+; Factor Stepping = 0.005
+; Test Line Spacing = 5 mm
+; Test Line Length Slow = 20 mm
+; Test Line Length Fast = 40 mm
+; Print Pattern = Standard
+; Print Frame = true
+; Number Lines = true
+; Print Size X = 88 mm
+; Print Size Y = 125 mm
+; Print Rotation = 0 degree
+;
+; Settings Advance:
+; Nozzle / Line Ratio = 1.2
+; Use FWRETRACT = false
+; Extrusion Multiplier = 0.92
+; Prime Nozzle = false
+; Prime Extrusion Multiplier = 2.5
+; Prime Speed = 1800
+; Dwell Time = 0 s
+;
+; prepare printing
+;
+ACTIVATE_EXTRUDER EXTRUDER=extruder
+START_PRINT BED_TEMP=60 EXTRUDER_TEMP=210
+
+G21 ; Millimeter units
+G90 ; Absolute XYZ
+M83 ; Relative E
+SET_VELOCITY_LIMIT ACCEL=2000 ACCEL_TO_DECEL=1000 ; Acceleration
+G92 E0 ; Reset extruder distance
+M106 S0
+G1 X117.5 Y117.5 F15000 ; move to start
+G1 Z0.3 F300 ; Move to layer height
+;
+; print anchor frame
+G1 X73.5 Y52 F15000 ; move to start
+G1 X73.5 Y158 E6.42219 F300 ; print line
+G1 X73.98 Y158 F15000 ; move to start
+G1 X73.98 Y52 E6.42219 F300 ; print line
+G1 E-0.8 F2700 ; retract
+G1 X153.5 Y52 F15000 ; move to start
+G1 E0.8 F2700 ; un-retract
+G1 X153.5 Y158 E6.42219 F300 ; print line
+G1 X153.02 Y158 F15000 ; move to start
+G1 X153.02 Y52 E6.42219 F300 ; print line
+G1 E-0.8 F2700 ; retract
+;
+; start the Test pattern
+;
+G1 X73.5 Y55 F15000 ; move to start
+SET_PRESSURE_ADVANCE ADVANCE=0 EXTRUDER=extruder ; set Pressure Advance
+M117 K0 ; 
+G1 E0.8 F2700 ; un-retract
+G1 X93.5 Y55 E1.10158 F300 ; print line
+G1 X133.5 Y55 E2.20315 F7200 ; print line
+G1 X153.5 Y55 E1.10158 F300 ; print line
+G1 E-0.8 F2700 ; retract
+G1 X73.5 Y60 F15000 ; move to start
+SET_PRESSURE_ADVANCE ADVANCE=0.005 EXTRUDER=extruder ; set Pressure Advance
+M117 K0.005 ; 
+G1 E0.8 F2700 ; un-retract
+G1 X93.5 Y60 E1.10158 F300 ; print line
+G1 X133.5 Y60 E2.20315 F7200 ; print line
+G1 X153.5 Y60 E1.10158 F300 ; print line
+G1 E-0.8 F2700 ; retract
+G1 X73.5 Y65 F15000 ; move to start
+SET_PRESSURE_ADVANCE ADVANCE=0.01 EXTRUDER=extruder ; set Pressure Advance
+M117 K0.01 ; 
+G1 E0.8 F2700 ; un-retract
+G1 X93.5 Y65 E1.10158 F300 ; print line
+G1 X133.5 Y65 E2.20315 F7200 ; print line
+G1 X153.5 Y65 E1.10158 F300 ; print line
+G1 E-0.8 F2700 ; retract
+G1 X73.5 Y70 F15000 ; move to start
+SET_PRESSURE_ADVANCE ADVANCE=0.015 EXTRUDER=extruder ; set Pressure Advance
+M117 K0.015 ; 
+G1 E0.8 F2700 ; un-retract
+G1 X93.5 Y70 E1.10158 F300 ; print line
+G1 X133.5 Y70 E2.20315 F7200 ; print line
+G1 X153.5 Y70 E1.10158 F300 ; print line
+G1 E-0.8 F2700 ; retract
+G1 X73.5 Y75 F15000 ; move to start
+SET_PRESSURE_ADVANCE ADVANCE=0.02 EXTRUDER=extruder ; set Pressure Advance
+M117 K0.02 ; 
+G1 E0.8 F2700 ; un-retract
+G1 X93.5 Y75 E1.10158 F300 ; print line
+G1 X133.5 Y75 E2.20315 F7200 ; print line
+G1 X153.5 Y75 E1.10158 F300 ; print line
+G1 E-0.8 F2700 ; retract
+G1 X73.5 Y80 F15000 ; move to start
+SET_PRESSURE_ADVANCE ADVANCE=0.025 EXTRUDER=extruder ; set Pressure Advance
+M117 K0.025 ; 
+G1 E0.8 F2700 ; un-retract
+G1 X93.5 Y80 E1.10158 F300 ; print line
+G1 X133.5 Y80 E2.20315 F7200 ; print line
+G1 X153.5 Y80 E1.10158 F300 ; print line
+G1 E-0.8 F2700 ; retract
+G1 X73.5 Y85 F15000 ; move to start
+SET_PRESSURE_ADVANCE ADVANCE=0.03 EXTRUDER=extruder ; set Pressure Advance
+M117 K0.03 ; 
+G1 E0.8 F2700 ; un-retract
+G1 X93.5 Y85 E1.10158 F300 ; print line
+G1 X133.5 Y85 E2.20315 F7200 ; print line
+G1 X153.5 Y85 E1.10158 F300 ; print line
+G1 E-0.8 F2700 ; retract
+G1 X73.5 Y90 F15000 ; move to start
+SET_PRESSURE_ADVANCE ADVANCE=0.035 EXTRUDER=extruder ; set Pressure Advance
+M117 K0.035 ; 
+G1 E0.8 F2700 ; un-retract
+G1 X93.5 Y90 E1.10158 F300 ; print line
+G1 X133.5 Y90 E2.20315 F7200 ; print line
+G1 X153.5 Y90 E1.10158 F300 ; print line
+G1 E-0.8 F2700 ; retract
+G1 X73.5 Y95 F15000 ; move to start
+SET_PRESSURE_ADVANCE ADVANCE=0.04 EXTRUDER=extruder ; set Pressure Advance
+M117 K0.04 ; 
+G1 E0.8 F2700 ; un-retract
+G1 X93.5 Y95 E1.10158 F300 ; print line
+G1 X133.5 Y95 E2.20315 F7200 ; print line
+G1 X153.5 Y95 E1.10158 F300 ; print line
+G1 E-0.8 F2700 ; retract
+G1 X73.5 Y100 F15000 ; move to start
+SET_PRESSURE_ADVANCE ADVANCE=0.045 EXTRUDER=extruder ; set Pressure Advance
+M117 K0.045 ; 
+G1 E0.8 F2700 ; un-retract
+G1 X93.5 Y100 E1.10158 F300 ; print line
+G1 X133.5 Y100 E2.20315 F7200 ; print line
+G1 X153.5 Y100 E1.10158 F300 ; print line
+G1 E-0.8 F2700 ; retract
+G1 X73.5 Y105 F15000 ; move to start
+SET_PRESSURE_ADVANCE ADVANCE=0.05 EXTRUDER=extruder ; set Pressure Advance
+M117 K0.05 ; 
+G1 E0.8 F2700 ; un-retract
+G1 X93.5 Y105 E1.10158 F300 ; print line
+G1 X133.5 Y105 E2.20315 F7200 ; print line
+G1 X153.5 Y105 E1.10158 F300 ; print line
+G1 E-0.8 F2700 ; retract
+G1 X73.5 Y110 F15000 ; move to start
+SET_PRESSURE_ADVANCE ADVANCE=0.055 EXTRUDER=extruder ; set Pressure Advance
+M117 K0.055 ; 
+G1 E0.8 F2700 ; un-retract
+G1 X93.5 Y110 E1.10158 F300 ; print line
+G1 X133.5 Y110 E2.20315 F7200 ; print line
+G1 X153.5 Y110 E1.10158 F300 ; print line
+G1 E-0.8 F2700 ; retract
+G1 X73.5 Y115 F15000 ; move to start
+SET_PRESSURE_ADVANCE ADVANCE=0.06 EXTRUDER=extruder ; set Pressure Advance
+M117 K0.06 ; 
+G1 E0.8 F2700 ; un-retract
+G1 X93.5 Y115 E1.10158 F300 ; print line
+G1 X133.5 Y115 E2.20315 F7200 ; print line
+G1 X153.5 Y115 E1.10158 F300 ; print line
+G1 E-0.8 F2700 ; retract
+G1 X73.5 Y120 F15000 ; move to start
+SET_PRESSURE_ADVANCE ADVANCE=0.065 EXTRUDER=extruder ; set Pressure Advance
+M117 K0.065 ; 
+G1 E0.8 F2700 ; un-retract
+G1 X93.5 Y120 E1.10158 F300 ; print line
+G1 X133.5 Y120 E2.20315 F7200 ; print line
+G1 X153.5 Y120 E1.10158 F300 ; print line
+G1 E-0.8 F2700 ; retract
+G1 X73.5 Y125 F15000 ; move to start
+SET_PRESSURE_ADVANCE ADVANCE=0.07 EXTRUDER=extruder ; set Pressure Advance
+M117 K0.07 ; 
+G1 E0.8 F2700 ; un-retract
+G1 X93.5 Y125 E1.10158 F300 ; print line
+G1 X133.5 Y125 E2.20315 F7200 ; print line
+G1 X153.5 Y125 E1.10158 F300 ; print line
+G1 E-0.8 F2700 ; retract
+G1 X73.5 Y130 F15000 ; move to start
+SET_PRESSURE_ADVANCE ADVANCE=0.075 EXTRUDER=extruder ; set Pressure Advance
+M117 K0.075 ; 
+G1 E0.8 F2700 ; un-retract
+G1 X93.5 Y130 E1.10158 F300 ; print line
+G1 X133.5 Y130 E2.20315 F7200 ; print line
+G1 X153.5 Y130 E1.10158 F300 ; print line
+G1 E-0.8 F2700 ; retract
+G1 X73.5 Y135 F15000 ; move to start
+SET_PRESSURE_ADVANCE ADVANCE=0.08 EXTRUDER=extruder ; set Pressure Advance
+M117 K0.08 ; 
+G1 E0.8 F2700 ; un-retract
+G1 X93.5 Y135 E1.10158 F300 ; print line
+G1 X133.5 Y135 E2.20315 F7200 ; print line
+G1 X153.5 Y135 E1.10158 F300 ; print line
+G1 E-0.8 F2700 ; retract
+G1 X73.5 Y140 F15000 ; move to start
+SET_PRESSURE_ADVANCE ADVANCE=0.085 EXTRUDER=extruder ; set Pressure Advance
+M117 K0.085 ; 
+G1 E0.8 F2700 ; un-retract
+G1 X93.5 Y140 E1.10158 F300 ; print line
+G1 X133.5 Y140 E2.20315 F7200 ; print line
+G1 X153.5 Y140 E1.10158 F300 ; print line
+G1 E-0.8 F2700 ; retract
+G1 X73.5 Y145 F15000 ; move to start
+SET_PRESSURE_ADVANCE ADVANCE=0.09 EXTRUDER=extruder ; set Pressure Advance
+M117 K0.09 ; 
+G1 E0.8 F2700 ; un-retract
+G1 X93.5 Y145 E1.10158 F300 ; print line
+G1 X133.5 Y145 E2.20315 F7200 ; print line
+G1 X153.5 Y145 E1.10158 F300 ; print line
+G1 E-0.8 F2700 ; retract
+G1 X73.5 Y150 F15000 ; move to start
+SET_PRESSURE_ADVANCE ADVANCE=0.095 EXTRUDER=extruder ; set Pressure Advance
+M117 K0.095 ; 
+G1 E0.8 F2700 ; un-retract
+G1 X93.5 Y150 E1.10158 F300 ; print line
+G1 X133.5 Y150 E2.20315 F7200 ; print line
+G1 X153.5 Y150 E1.10158 F300 ; print line
+G1 E-0.8 F2700 ; retract
+G1 X73.5 Y155 F15000 ; move to start
+;
+; Mark the test area for reference
+M117 K0
+SET_PRESSURE_ADVANCE ADVANCE=0 EXTRUDER=extruder ; Set Pressure Advance 0
+G1 X93.5 Y160 F15000 ; move to start
+G1 E0.8 F2700 ; un-retract
+G1 X93.5 Y180 E1.10158 F300 ; print line
+G1 E-0.8 F2700 ; retract
+G1 X133.5 Y160 F15000 ; move to start
+G1 E0.8 F2700 ; un-retract
+G1 X133.5 Y180 E1.10158 F300 ; print line
+G1 E-0.8 F2700 ; retract
+G1 Z0.4 F300 ; zHop
+;
+; print K-values
+;
+G1 X155.5 Y53 F15000 ; move to start
+G1 Z0.3 F300 ; zHop
+G1 E0.8 F2700 ; un-retract
+G1 X157.5 Y53 E0.11016 F300 ; 0
+G1 X157.5 Y55 E0.11016 F300 ; 0
+G1 X157.5 Y57 E0.11016 F300 ; 0
+G1 X155.5 Y57 E0.11016 F300 ; 0
+G1 X155.5 Y55 E0.11016 F300 ; 0
+G1 X155.5 Y53 E0.11016 F300 ; 0
+G1 E-0.8 F2700 ; retract
+G1 Z0.4 F300 ; zHop
+G1 X155.5 Y63 F15000 ; move to start
+G1 Z0.3 F300 ; zHop
+G1 E0.8 F2700 ; un-retract
+G1 X157.5 Y63 E0.11016 F300 ; 0
+G1 X157.5 Y65 E0.11016 F300 ; 0
+G1 X157.5 Y67 E0.11016 F300 ; 0
+G1 X155.5 Y67 E0.11016 F300 ; 0
+G1 X155.5 Y65 E0.11016 F300 ; 0
+G1 X155.5 Y63 E0.11016 F300 ; 0
+G1 E-0.8 F2700 ; retract
+G1 X158.5 Y63 F15000 ; move to start
+G1 E0.8 F2700 ; un-retract
+G1 X158.5 Y63.4 E0.02203 F300 ; dot
+G1 E-0.8 F2700 ; retract
+G1 X159.5 Y63 F15000 ; move to start
+G1 E0.8 F2700 ; un-retract
+G1 X161.5 Y63 E0.11016 F300 ; 0
+G1 X161.5 Y65 E0.11016 F300 ; 0
+G1 X161.5 Y67 E0.11016 F300 ; 0
+G1 X159.5 Y67 E0.11016 F300 ; 0
+G1 X159.5 Y65 E0.11016 F300 ; 0
+G1 X159.5 Y63 E0.11016 F300 ; 0
+G1 E-0.8 F2700 ; retract
+G1 X162.5 Y63 F15000 ; move to start
+G1 E0.8 F2700 ; un-retract
+G1 X162.5 Y65 E0.11016 F300 ; 1
+G1 X162.5 Y67 E0.11016 F300 ; 1
+G1 E-0.8 F2700 ; retract
+G1 Z0.4 F300 ; zHop
+G1 X155.5 Y73 F15000 ; move to start
+G1 Z0.3 F300 ; zHop
+G1 E0.8 F2700 ; un-retract
+G1 X157.5 Y73 E0.11016 F300 ; 0
+G1 X157.5 Y75 E0.11016 F300 ; 0
+G1 X157.5 Y77 E0.11016 F300 ; 0
+G1 X155.5 Y77 E0.11016 F300 ; 0
+G1 X155.5 Y75 E0.11016 F300 ; 0
+G1 X155.5 Y73 E0.11016 F300 ; 0
+G1 E-0.8 F2700 ; retract
+G1 X158.5 Y73 F15000 ; move to start
+G1 E0.8 F2700 ; un-retract
+G1 X158.5 Y73.4 E0.02203 F300 ; dot
+G1 E-0.8 F2700 ; retract
+G1 X159.5 Y73 F15000 ; move to start
+G1 E0.8 F2700 ; un-retract
+G1 X161.5 Y73 E0.11016 F300 ; 0
+G1 X161.5 Y75 E0.11016 F300 ; 0
+G1 X161.5 Y77 E0.11016 F300 ; 0
+G1 X159.5 Y77 E0.11016 F300 ; 0
+G1 X159.5 Y75 E0.11016 F300 ; 0
+G1 X159.5 Y73 E0.11016 F300 ; 0
+G1 E-0.8 F2700 ; retract
+G1 X162.5 Y73 F15000 ; move to start
+G1 E0.8 F2700 ; un-retract
+G1 X162.5 Y75 F15000 ; move to start
+G1 X162.5 Y77 F15000 ; move to start
+G1 X164.5 Y77 E0.11016 F300 ; 2
+G1 X164.5 Y75 E0.11016 F300 ; 2
+G1 X162.5 Y75 E0.11016 F300 ; 2
+G1 X162.5 Y73 E0.11016 F300 ; 2
+G1 X164.5 Y73 E0.11016 F300 ; 2
+G1 E-0.8 F2700 ; retract
+G1 Z0.4 F300 ; zHop
+G1 X155.5 Y83 F15000 ; move to start
+G1 Z0.3 F300 ; zHop
+G1 E0.8 F2700 ; un-retract
+G1 X157.5 Y83 E0.11016 F300 ; 0
+G1 X157.5 Y85 E0.11016 F300 ; 0
+G1 X157.5 Y87 E0.11016 F300 ; 0
+G1 X155.5 Y87 E0.11016 F300 ; 0
+G1 X155.5 Y85 E0.11016 F300 ; 0
+G1 X155.5 Y83 E0.11016 F300 ; 0
+G1 E-0.8 F2700 ; retract
+G1 X158.5 Y83 F15000 ; move to start
+G1 E0.8 F2700 ; un-retract
+G1 X158.5 Y83.4 E0.02203 F300 ; dot
+G1 E-0.8 F2700 ; retract
+G1 X159.5 Y83 F15000 ; move to start
+G1 E0.8 F2700 ; un-retract
+G1 X161.5 Y83 E0.11016 F300 ; 0
+G1 X161.5 Y85 E0.11016 F300 ; 0
+G1 X161.5 Y87 E0.11016 F300 ; 0
+G1 X159.5 Y87 E0.11016 F300 ; 0
+G1 X159.5 Y85 E0.11016 F300 ; 0
+G1 X159.5 Y83 E0.11016 F300 ; 0
+G1 E-0.8 F2700 ; retract
+G1 X162.5 Y83 F15000 ; move to start
+G1 E0.8 F2700 ; un-retract
+G1 X162.5 Y85 F15000 ; move to start
+G1 X162.5 Y87 F15000 ; move to start
+G1 X164.5 Y87 E0.11016 F300 ; 3
+G1 X164.5 Y85 E0.11016 F300 ; 3
+G1 X164.5 Y83 E0.11016 F300 ; 3
+G1 X162.5 Y83 E0.11016 F300 ; 3
+G1 X162.5 Y85 F15000 ; move to start
+G1 X164.5 Y85 E0.11016 F300 ; 3
+G1 E-0.8 F2700 ; retract
+G1 Z0.4 F300 ; zHop
+G1 X155.5 Y93 F15000 ; move to start
+G1 Z0.3 F300 ; zHop
+G1 E0.8 F2700 ; un-retract
+G1 X157.5 Y93 E0.11016 F300 ; 0
+G1 X157.5 Y95 E0.11016 F300 ; 0
+G1 X157.5 Y97 E0.11016 F300 ; 0
+G1 X155.5 Y97 E0.11016 F300 ; 0
+G1 X155.5 Y95 E0.11016 F300 ; 0
+G1 X155.5 Y93 E0.11016 F300 ; 0
+G1 E-0.8 F2700 ; retract
+G1 X158.5 Y93 F15000 ; move to start
+G1 E0.8 F2700 ; un-retract
+G1 X158.5 Y93.4 E0.02203 F300 ; dot
+G1 E-0.8 F2700 ; retract
+G1 X159.5 Y93 F15000 ; move to start
+G1 E0.8 F2700 ; un-retract
+G1 X161.5 Y93 E0.11016 F300 ; 0
+G1 X161.5 Y95 E0.11016 F300 ; 0
+G1 X161.5 Y97 E0.11016 F300 ; 0
+G1 X159.5 Y97 E0.11016 F300 ; 0
+G1 X159.5 Y95 E0.11016 F300 ; 0
+G1 X159.5 Y93 E0.11016 F300 ; 0
+G1 E-0.8 F2700 ; retract
+G1 X162.5 Y93 F15000 ; move to start
+G1 E0.8 F2700 ; un-retract
+G1 X162.5 Y95 F15000 ; move to start
+G1 X162.5 Y97 F15000 ; move to start
+G1 X162.5 Y95 E0.11016 F300 ; 4
+G1 X164.5 Y95 E0.11016 F300 ; 4
+G1 X164.5 Y97 F15000 ; move to start
+G1 X164.5 Y95 E0.11016 F300 ; 4
+G1 X164.5 Y93 E0.11016 F300 ; 4
+G1 E-0.8 F2700 ; retract
+G1 Z0.4 F300 ; zHop
+G1 X155.5 Y103 F15000 ; move to start
+G1 Z0.3 F300 ; zHop
+G1 E0.8 F2700 ; un-retract
+G1 X157.5 Y103 E0.11016 F300 ; 0
+G1 X157.5 Y105 E0.11016 F300 ; 0
+G1 X157.5 Y107 E0.11016 F300 ; 0
+G1 X155.5 Y107 E0.11016 F300 ; 0
+G1 X155.5 Y105 E0.11016 F300 ; 0
+G1 X155.5 Y103 E0.11016 F300 ; 0
+G1 E-0.8 F2700 ; retract
+G1 X158.5 Y103 F15000 ; move to start
+G1 E0.8 F2700 ; un-retract
+G1 X158.5 Y103.4 E0.02203 F300 ; dot
+G1 E-0.8 F2700 ; retract
+G1 X159.5 Y103 F15000 ; move to start
+G1 E0.8 F2700 ; un-retract
+G1 X161.5 Y103 E0.11016 F300 ; 0
+G1 X161.5 Y105 E0.11016 F300 ; 0
+G1 X161.5 Y107 E0.11016 F300 ; 0
+G1 X159.5 Y107 E0.11016 F300 ; 0
+G1 X159.5 Y105 E0.11016 F300 ; 0
+G1 X159.5 Y103 E0.11016 F300 ; 0
+G1 E-0.8 F2700 ; retract
+G1 X162.5 Y103 F15000 ; move to start
+G1 E0.8 F2700 ; un-retract
+G1 X164.5 Y103 E0.11016 F300 ; 5
+G1 X164.5 Y105 E0.11016 F300 ; 5
+G1 X162.5 Y105 E0.11016 F300 ; 5
+G1 X162.5 Y107 E0.11016 F300 ; 5
+G1 X164.5 Y107 E0.11016 F300 ; 5
+G1 E-0.8 F2700 ; retract
+G1 Z0.4 F300 ; zHop
+G1 X155.5 Y113 F15000 ; move to start
+G1 Z0.3 F300 ; zHop
+G1 E0.8 F2700 ; un-retract
+G1 X157.5 Y113 E0.11016 F300 ; 0
+G1 X157.5 Y115 E0.11016 F300 ; 0
+G1 X157.5 Y117 E0.11016 F300 ; 0
+G1 X155.5 Y117 E0.11016 F300 ; 0
+G1 X155.5 Y115 E0.11016 F300 ; 0
+G1 X155.5 Y113 E0.11016 F300 ; 0
+G1 E-0.8 F2700 ; retract
+G1 X158.5 Y113 F15000 ; move to start
+G1 E0.8 F2700 ; un-retract
+G1 X158.5 Y113.4 E0.02203 F300 ; dot
+G1 E-0.8 F2700 ; retract
+G1 X159.5 Y113 F15000 ; move to start
+G1 E0.8 F2700 ; un-retract
+G1 X161.5 Y113 E0.11016 F300 ; 0
+G1 X161.5 Y115 E0.11016 F300 ; 0
+G1 X161.5 Y117 E0.11016 F300 ; 0
+G1 X159.5 Y117 E0.11016 F300 ; 0
+G1 X159.5 Y115 E0.11016 F300 ; 0
+G1 X159.5 Y113 E0.11016 F300 ; 0
+G1 E-0.8 F2700 ; retract
+G1 X162.5 Y113 F15000 ; move to start
+G1 E0.8 F2700 ; un-retract
+G1 X162.5 Y115 F15000 ; move to start
+G1 X164.5 Y115 E0.11016 F300 ; 6
+G1 X164.5 Y113 E0.11016 F300 ; 6
+G1 X162.5 Y113 E0.11016 F300 ; 6
+G1 X162.5 Y115 E0.11016 F300 ; 6
+G1 X162.5 Y117 E0.11016 F300 ; 6
+G1 X164.5 Y117 E0.11016 F300 ; 6
+G1 E-0.8 F2700 ; retract
+G1 Z0.4 F300 ; zHop
+G1 X155.5 Y123 F15000 ; move to start
+G1 Z0.3 F300 ; zHop
+G1 E0.8 F2700 ; un-retract
+G1 X157.5 Y123 E0.11016 F300 ; 0
+G1 X157.5 Y125 E0.11016 F300 ; 0
+G1 X157.5 Y127 E0.11016 F300 ; 0
+G1 X155.5 Y127 E0.11016 F300 ; 0
+G1 X155.5 Y125 E0.11016 F300 ; 0
+G1 X155.5 Y123 E0.11016 F300 ; 0
+G1 E-0.8 F2700 ; retract
+G1 X158.5 Y123 F15000 ; move to start
+G1 E0.8 F2700 ; un-retract
+G1 X158.5 Y123.4 E0.02203 F300 ; dot
+G1 E-0.8 F2700 ; retract
+G1 X159.5 Y123 F15000 ; move to start
+G1 E0.8 F2700 ; un-retract
+G1 X161.5 Y123 E0.11016 F300 ; 0
+G1 X161.5 Y125 E0.11016 F300 ; 0
+G1 X161.5 Y127 E0.11016 F300 ; 0
+G1 X159.5 Y127 E0.11016 F300 ; 0
+G1 X159.5 Y125 E0.11016 F300 ; 0
+G1 X159.5 Y123 E0.11016 F300 ; 0
+G1 E-0.8 F2700 ; retract
+G1 X162.5 Y123 F15000 ; move to start
+G1 E0.8 F2700 ; un-retract
+G1 X162.5 Y125 F15000 ; move to start
+G1 X162.5 Y127 F15000 ; move to start
+G1 X164.5 Y127 E0.11016 F300 ; 7
+G1 X164.5 Y125 E0.11016 F300 ; 7
+G1 X164.5 Y123 E0.11016 F300 ; 7
+G1 E-0.8 F2700 ; retract
+G1 Z0.4 F300 ; zHop
+G1 X155.5 Y133 F15000 ; move to start
+G1 Z0.3 F300 ; zHop
+G1 E0.8 F2700 ; un-retract
+G1 X157.5 Y133 E0.11016 F300 ; 0
+G1 X157.5 Y135 E0.11016 F300 ; 0
+G1 X157.5 Y137 E0.11016 F300 ; 0
+G1 X155.5 Y137 E0.11016 F300 ; 0
+G1 X155.5 Y135 E0.11016 F300 ; 0
+G1 X155.5 Y133 E0.11016 F300 ; 0
+G1 E-0.8 F2700 ; retract
+G1 X158.5 Y133 F15000 ; move to start
+G1 E0.8 F2700 ; un-retract
+G1 X158.5 Y133.4 E0.02203 F300 ; dot
+G1 E-0.8 F2700 ; retract
+G1 X159.5 Y133 F15000 ; move to start
+G1 E0.8 F2700 ; un-retract
+G1 X161.5 Y133 E0.11016 F300 ; 0
+G1 X161.5 Y135 E0.11016 F300 ; 0
+G1 X161.5 Y137 E0.11016 F300 ; 0
+G1 X159.5 Y137 E0.11016 F300 ; 0
+G1 X159.5 Y135 E0.11016 F300 ; 0
+G1 X159.5 Y133 E0.11016 F300 ; 0
+G1 E-0.8 F2700 ; retract
+G1 X162.5 Y133 F15000 ; move to start
+G1 E0.8 F2700 ; un-retract
+G1 X162.5 Y135 F15000 ; move to start
+G1 X164.5 Y135 E0.11016 F300 ; 8
+G1 X164.5 Y133 E0.11016 F300 ; 8
+G1 X162.5 Y133 E0.11016 F300 ; 8
+G1 X162.5 Y135 E0.11016 F300 ; 8
+G1 X162.5 Y137 E0.11016 F300 ; 8
+G1 X164.5 Y137 E0.11016 F300 ; 8
+G1 X164.5 Y135 E0.11016 F300 ; 8
+G1 E-0.8 F2700 ; retract
+G1 Z0.4 F300 ; zHop
+G1 X155.5 Y143 F15000 ; move to start
+G1 Z0.3 F300 ; zHop
+G1 E0.8 F2700 ; un-retract
+G1 X157.5 Y143 E0.11016 F300 ; 0
+G1 X157.5 Y145 E0.11016 F300 ; 0
+G1 X157.5 Y147 E0.11016 F300 ; 0
+G1 X155.5 Y147 E0.11016 F300 ; 0
+G1 X155.5 Y145 E0.11016 F300 ; 0
+G1 X155.5 Y143 E0.11016 F300 ; 0
+G1 E-0.8 F2700 ; retract
+G1 X158.5 Y143 F15000 ; move to start
+G1 E0.8 F2700 ; un-retract
+G1 X158.5 Y143.4 E0.02203 F300 ; dot
+G1 E-0.8 F2700 ; retract
+G1 X159.5 Y143 F15000 ; move to start
+G1 E0.8 F2700 ; un-retract
+G1 X161.5 Y143 E0.11016 F300 ; 0
+G1 X161.5 Y145 E0.11016 F300 ; 0
+G1 X161.5 Y147 E0.11016 F300 ; 0
+G1 X159.5 Y147 E0.11016 F300 ; 0
+G1 X159.5 Y145 E0.11016 F300 ; 0
+G1 X159.5 Y143 E0.11016 F300 ; 0
+G1 E-0.8 F2700 ; retract
+G1 X162.5 Y143 F15000 ; move to start
+G1 E0.8 F2700 ; un-retract
+G1 X164.5 Y143 E0.11016 F300 ; 9
+G1 X164.5 Y145 E0.11016 F300 ; 9
+G1 X162.5 Y145 E0.11016 F300 ; 9
+G1 X162.5 Y147 E0.11016 F300 ; 9
+G1 X164.5 Y147 E0.11016 F300 ; 9
+G1 X164.5 Y145 E0.11016 F300 ; 9
+G1 E-0.8 F2700 ; retract
+G1 Z0.4 F300 ; zHop
+;
+; FINISH
+;
+END_PRINT
+
+;
