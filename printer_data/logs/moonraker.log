@@ -11295,3 +11295,27 @@ Diverged: False
 2023-11-30 19:49:12,908 [job_state.py:_handle_started()] - Job state initialized: standby
 2023-11-30 19:49:13,171 [klippy_connection.py:_check_ready()] - Klippy ready
 2023-11-30 19:49:13,661 [data_store.py:_init_sensors()] - Configuring available sensors: ['heater_bed', 'temperature_sensor MCU', 'temperature_sensor Pi', 'extruder']
+2023-11-30 20:31:21,029 [app.py:prepare()] - Upload Request Received from 192.168.20.1
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryxV5ksG6wso7DS9Bm
+2023-11-30 20:31:21,037 [app.py:post()] - Processing Uploaded File: macros.cfg
+2023-11-30 20:31:21,041 [app.py:log_request()] - 201 POST /server/files/upload (192.168.20.1) [_TRUSTED_USER_] 12.95ms
+2023-11-30 20:31:22,176 [klippy_connection.py:_on_connection_closed()] - Klippy Connection Removed
+2023-11-30 20:31:22,249 [common.py:build_error()] - JSON-RPC Request Error - Requested Method: printer.info, Code: 503, Message: Klippy Host not connected
+2023-11-30 20:31:23,433 [klippy_connection.py:_do_connect()] - Klippy Connection Established
+2023-11-30 20:31:25,297 [klippy_connection.py:_request_initial_subscriptions()] - Webhooks Subscribed
+2023-11-30 20:31:25,298 [klippy_connection.py:_request_initial_subscriptions()] - GCode Output Subscribed
+2023-11-30 20:31:25,548 [job_state.py:_handle_started()] - Job state initialized: standby
+2023-11-30 20:31:25,809 [klippy_connection.py:_check_ready()] - Klippy ready
+2023-11-30 20:31:26,300 [data_store.py:_init_sensors()] - Configuring available sensors: ['heater_bed', 'temperature_sensor MCU', 'temperature_sensor Pi', 'extruder']
+2023-11-30 20:32:11,669 [app.py:prepare()] - Upload Request Received from 192.168.20.1
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryErPuScmb6eXRaTV9
+2023-11-30 20:32:11,685 [app.py:post()] - Processing Uploaded File: macros.cfg
+2023-11-30 20:32:11,696 [app.py:log_request()] - 201 POST /server/files/upload (192.168.20.1) [_TRUSTED_USER_] 28.43ms
+2023-11-30 20:32:12,807 [klippy_connection.py:_on_connection_closed()] - Klippy Connection Removed
+2023-11-30 20:32:12,916 [common.py:build_error()] - JSON-RPC Request Error - Requested Method: printer.info, Code: 503, Message: Klippy Host not connected
+2023-11-30 20:32:14,067 [klippy_connection.py:_do_connect()] - Klippy Connection Established
+2023-11-30 20:32:15,912 [klippy_connection.py:_request_initial_subscriptions()] - Webhooks Subscribed
+2023-11-30 20:32:15,913 [klippy_connection.py:_request_initial_subscriptions()] - GCode Output Subscribed
+2023-11-30 20:32:16,163 [job_state.py:_handle_started()] - Job state initialized: standby
+2023-11-30 20:32:16,432 [klippy_connection.py:_check_ready()] - Klippy ready
+2023-11-30 20:32:16,915 [data_store.py:_init_sensors()] - Configuring available sensors: ['heater_bed', 'temperature_sensor MCU', 'temperature_sensor Pi', 'extruder']

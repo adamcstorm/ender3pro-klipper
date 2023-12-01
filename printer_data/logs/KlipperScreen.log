@@ -3813,3 +3813,6 @@ Moonraker warnings:
 2023-11-30 19:49:04,477 [printer.py:enable_spoolman()] - Enabling Spoolman
 2023-11-30 19:49:04,477 [screen.py:init_printer()] - Klipper not connected
 2023-11-30 19:49:13,172 [screen.py:_websocket_callback()] - Still not initialized
+2023-11-30 20:31:25,813 [screen.py:_websocket_callback()] - Still not initialized
+2023-11-30 20:31:36,021 [screen.py:show_popup_message()] - error: // Unknown command:"CLEAR"
+2023-11-30 20:32:16,433 [screen.py:_websocket_callback()] - Still not initialized
