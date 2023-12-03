@@ -3816,3 +3816,24 @@ Moonraker warnings:
 2023-11-30 20:31:25,813 [screen.py:_websocket_callback()] - Still not initialized
 2023-11-30 20:31:36,021 [screen.py:show_popup_message()] - error: // Unknown command:"CLEAR"
 2023-11-30 20:32:16,433 [screen.py:_websocket_callback()] - Still not initialized
+2023-11-30 20:48:49,448 [screen.py:show_screensaver()] - Showing Screensaver
+2023-11-30 20:48:49,449 [screen.py:show_screensaver()] - Hiding dialog
+2023-12-01 19:12:08,618 [screen.py:close_screensaver()] - Closing Screensaver
+2023-12-01 19:12:08,641 [screen.py:wake_screen()] - Screen wake up
+2023-12-01 19:12:08,660 [screen.py:close_screensaver()] - Restoring Dialog <Gtk.Dialog object at 0xe695e0e8 (GtkDialog at 0x271d1a0)>
+2023-12-01 19:12:08,672 [screen.py:show_popup_message()] - error: // Unknown command:"M900"
+2023-12-01 19:12:08,693 [screen.py:show_popup_message()] - error: // Unknown command:"M207"
+2023-12-01 19:12:08,789 [screen.py:show_popup_message()] - error: // Unknown command:"M208"
+2023-12-01 19:12:08,796 [screen.py:show_popup_message()] - error: // Unknown command:"M209"
+2023-12-01 20:12:09,445 [screen.py:show_screensaver()] - Showing Screensaver
+2023-12-01 20:12:09,445 [screen.py:show_screensaver()] - Hiding dialog
+2023-12-01 23:10:36,595 [files.py:_callback()] - Error in getting metadata for .thumbs/stoli-l with z-hop PLA-320x320.png. Retrying in 6 seconds
+2023-12-01 23:10:36,596 [files.py:_callback()] - Error in getting metadata for .thumbs/stoli-l with z-hop PLA-32x32.png. Retrying in 6 seconds
+2023-12-01 23:15:36,184 [files.py:add_file()] - File already exists: stoli-l with z-hop PLA.gcode
+2023-12-01 23:15:36,198 [files.py:_callback()] - Error in getting metadata for .thumbs/stoli-l with z-hop PLA-320x320.png. Retrying in 6 seconds
+2023-12-01 23:15:36,295 [files.py:_callback()] - Error in getting metadata for .thumbs/stoli-l with z-hop PLA-32x32.png. Retrying in 6 seconds
+2023-12-02 08:17:53,308 [files.py:add_file()] - File already exists: Calibration Cube PLA.gcode
+2023-12-02 13:50:53,089 [files.py:_callback()] - Error in getting metadata for .thumbs/reno_head PLA-320x320.png. Retrying in 6 seconds
+2023-12-02 13:50:53,091 [files.py:_callback()] - Error in getting metadata for .thumbs/reno_head PLA-32x32.png. Retrying in 6 seconds
+2023-12-02 14:38:21,811 [files.py:_callback()] - Error in getting metadata for .thumbs/Small felxi owl PLA-320x320.png. Retrying in 6 seconds
+2023-12-02 14:38:21,812 [files.py:_callback()] - Error in getting metadata for .thumbs/Small felxi owl PLA-32x32.png. Retrying in 6 seconds
