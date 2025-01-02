@@ -2,3 +2,43 @@ sqlite based history database found! Copying...
 From https://github.com/adamcstorm/ender3pro-klipper
  * branch            main       -> FETCH_HEAD
 Already up to date.
+[main 5a99fed] Autocommit from 2025-01-02 00:00:02
+ 35 files changed, 1304 insertions(+), 373 deletions(-)
+ create mode 100644 Archive/GitHub_Backup.log
+ rename Sensorless.cfg => Archive/Sensorless.cfg (100%)
+ rename canbus-ebb36.cfg => Archive/canbus-ebb36.cfg (54%)
+ rename features.cfg => Archive/features.cfg (100%)
+ rename inputShaper.cfg => Archive/inputShaper.cfg (100%)
+ rename klackender.cfg => Archive/klackender.cfg (80%)
+ rename toquecan.cfg => Archive/toquecan.cfg (100%)
+ create mode 100644 Hardware/Bed.cfg
+ rename display.cfg => Hardware/Display.cfg (98%)
+ create mode 100644 Hardware/EBB36.cfg
+ create mode 100644 Hardware/Extruder.cfg
+ create mode 100644 Hardware/Fans.cfg
+ create mode 100644 Hardware/LED.cfg
+ create mode 100644 Hardware/Motion.cfg
+ create mode 100644 Hardware/Probe.cfg
+ create mode 100644 Hardware/Sensors.cfg
+ create mode 100644 Hardware/System Options.cfg
+ create mode 100644 Hardware/ToqueCAN.cfg
+ create mode 100644 Hardware/tmc_autotune.cfg
+ rename KAMP_Settings.cfg => Macros/KAMP_Settings.cfg (84%)
+ rename calibrate.cfg => Macros/calibrate.cfg (100%)
+ rename config_backup.cfg => Macros/config_backup.cfg (100%)
+ rename delayed_gcode_macros.cfg => Macros/delayed_gcode_macros.cfg (100%)
+ rename filament_loading.cfg => Macros/filament_loading.cfg (99%)
+ rename macros.cfg => Macros/macros.cfg (98%)
+ rename print_variables.cfg => Macros/print_variables.cfg (100%)
+ rename shell_command.cfg => Macros/shell_command.cfg (100%)
+ rename spoolman.cfg => Macros/spoolman.cfg (100%)
+ rename timelapse.cfg => Macros/timelapse.cfg (100%)
+ delete mode 100644 config-20240625-133858.zip
+ delete mode 100644 config-20240625-133923.zip
+ create mode 100644 config_backups/printer-20250101_195313.cfg
+To https://github.com/adamcstorm/ender3pro-klipper.git/
+   9618c40..5a99fed  main -> main
+sqlite based history database found! Copying...
+From https://github.com/adamcstorm/ender3pro-klipper
+ * branch            main       -> FETCH_HEAD
+Already up to date.
