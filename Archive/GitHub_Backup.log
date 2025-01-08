@@ -12035,3 +12035,31 @@ sqlite based history database found! Copying...
 From https://github.com/adamcstorm/ender3pro-klipper
  * branch            main       -> FETCH_HEAD
 Already up to date.
+[main 6891579] Autocommit from 2025-01-08 06:00:02
+ 25 files changed, 649 insertions(+), 704 deletions(-)
+ rename {Macros => Archive}/delayed_gcode_macros.cfg (100%)
+ rename {Macros => Archive}/print_variables.cfg (100%)
+ rename {Macros => Archive}/shell_command.cfg (100%)
+ create mode 100644 Macros/Base/FILAMENT_CHANGE.cfg
+ create mode 100644 Macros/Base/PAUSE_PARK_CANCEL.cfg
+ create mode 100644 Macros/Base/PRINT_END.cfg
+ create mode 100644 Macros/Base/PRINT_START.cfg
+ create mode 100644 Macros/Base/variables.cfg
+ create mode 100644 Macros/Calibration/TEST_SPEED.cfg
+ rename Macros/{ => Calibration}/calibrate.cfg (100%)
+ create mode 100644 Macros/Helpers/Cold Pull.cfg
+ create mode 100644 Macros/Helpers/Display_Status.cfg
+ rename Macros/{ => Helpers}/KAMP_Settings.cfg (100%)
+ create mode 100644 Macros/Helpers/Save_at_End.cfg
+ create mode 100644 Macros/Helpers/Temperature_Overrides.cfg
+ rename Macros/{ => Helpers}/config_backup.cfg (100%)
+ rename Macros/{ => Helpers}/filament_loading.cfg (100%)
+ rename Macros/{ => Helpers}/spoolman.cfg (100%)
+ rename Macros/{ => Helpers}/timelapse.cfg (100%)
+ delete mode 100644 Macros/macros.cfg
+To https://github.com/adamcstorm/ender3pro-klipper.git/
+   0d6a6ee..6891579  main -> main
+sqlite based history database found! Copying...
+From https://github.com/adamcstorm/ender3pro-klipper
+ * branch            main       -> FETCH_HEAD
+Already up to date.
