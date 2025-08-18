@@ -19889,3 +19889,9 @@ sqlite based history database found! Copying...
 From https://github.com/adamcstorm/ender3pro-klipper
  * branch            main       -> FETCH_HEAD
 Already up to date.
+[main 56bed62] Autocommit from 2025-08-17 18:00:03
+ 2 files changed, 7 insertions(+)
+To https://github.com/adamcstorm/ender3pro-klipper.git/
+   5c1e72c..56bed62  main -> main
+sqlite based history database found! Copying...
+fatal: unable to access 'https://github.com/adamcstorm/ender3pro-klipper.git/': Recv failure: Connection reset by peer
