@@ -20934,3 +20934,8 @@ To https://github.com/adamcstorm/ender3pro-klipper.git/
 sqlite based history database found! Copying...
 error: RPC failed; curl 28 SSL connection timeout
 fatal: expected flush after ref listing
+[main a2dbe6d] Autocommit from 2025-09-23 00:05:43
+ 2 files changed, 7 insertions(+)
+fatal: unable to access 'https://github.com/adamcstorm/ender3pro-klipper.git/': Could not resolve host: github.com
+sqlite based history database found! Copying...
+fatal: unable to access 'https://github.com/adamcstorm/ender3pro-klipper.git/': Could not resolve host: github.com
