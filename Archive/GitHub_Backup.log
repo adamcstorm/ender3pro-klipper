@@ -22299,3 +22299,9 @@ sqlite based history database found! Copying...
 From https://github.com/adamcstorm/ender3pro-klipper
  * branch            main       -> FETCH_HEAD
 Already up to date.
+[main 41a308b] Autocommit from 2025-11-08 06:00:05
+ 1 file changed, 8 insertions(+)
+To https://github.com/adamcstorm/ender3pro-klipper.git/
+   6a8a084..41a308b  main -> main
+sqlite based history database found! Copying...
+fatal: unable to access 'https://github.com/adamcstorm/ender3pro-klipper.git/': Could not resolve host: github.com
