@@ -23907,3 +23907,8 @@ To https://github.com/adamcstorm/ender3pro-klipper.git/
    78a4287..efc51e8  main -> main
 sqlite based history database found! Copying...
 fatal: unable to access 'https://github.com/adamcstorm/ender3pro-klipper.git/': Could not resolve host: github.com
+[main d5a9ca3] Autocommit from 2026-01-17 18:00:01
+ 1 file changed, 6 insertions(+)
+fatal: unable to access 'https://github.com/adamcstorm/ender3pro-klipper.git/': Could not resolve host: github.com
+sqlite based history database found! Copying...
+fatal: unable to access 'https://github.com/adamcstorm/ender3pro-klipper.git/': Could not resolve host: github.com
