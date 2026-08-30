@@ -29674,3 +29674,33 @@ sqlite based history database found! Copying...
 From https://github.com/adamcstorm/ender3pro-klipper
  * branch              main       -> FETCH_HEAD
 Already up to date.
+[main 3c3ad3da] Autocommit from 2026-08-30 12:00:02
+ 29 files changed, 4571 insertions(+), 40 deletions(-)
+ create mode 100644 mmu-20260830_102154/addons/blobifier.cfg
+ create mode 100644 mmu-20260830_102154/addons/blobifier_hw.cfg
+ create mode 100644 mmu-20260830_102154/addons/mmu_eject_buttons.cfg
+ create mode 100644 mmu-20260830_102154/addons/mmu_eject_buttons_hw.cfg
+ create mode 100644 mmu-20260830_102154/addons/mmu_erec_cutter.cfg
+ create mode 100644 mmu-20260830_102154/addons/mmu_erec_cutter_hw.cfg
+ create mode 100644 mmu-20260830_102154/base/mmu.cfg
+ create mode 120000 mmu-20260830_102154/base/mmu_cut_tip.cfg
+ create mode 120000 mmu-20260830_102154/base/mmu_form_tip.cfg
+ create mode 100644 mmu-20260830_102154/base/mmu_hardware.cfg
+ create mode 120000 mmu-20260830_102154/base/mmu_heater_vent.cfg
+ create mode 120000 mmu-20260830_102154/base/mmu_leds.cfg
+ create mode 100644 mmu-20260830_102154/base/mmu_macro_vars.cfg
+ create mode 100644 mmu-20260830_102154/base/mmu_parameters.cfg
+ create mode 120000 mmu-20260830_102154/base/mmu_purge.cfg
+ create mode 120000 mmu-20260830_102154/base/mmu_sequence.cfg
+ create mode 120000 mmu-20260830_102154/base/mmu_software.cfg
+ create mode 120000 mmu-20260830_102154/base/mmu_state.cfg
+ create mode 100644 mmu-20260830_102154/mmu_vars.cfg
+ create mode 120000 mmu-20260830_102154/optional/client_macros.cfg
+ create mode 120000 mmu-20260830_102154/optional/mmu_menu.cfg
+ create mode 100644 mmu/addons/blobifier_beta.cfg
+To https://github.com/adamcstorm/ender3pro-klipper.git/
+   17b5eb99..3c3ad3da  main -> main
+sqlite based history database found! Copying...
+From https://github.com/adamcstorm/ender3pro-klipper
+ * branch              main       -> FETCH_HEAD
+Already up to date.
