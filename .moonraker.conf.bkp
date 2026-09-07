@@ -168,7 +168,7 @@ requirements = requirements.txt
 
 [update_manager happy-hare]
 type = git_repo
-path = ~/Happy-Hare
+path = /home/astorm/Happy-Hare
 origin = https://github.com/moggieuk/Happy-Hare.git
 primary_branch = main
 managed_services = klipper

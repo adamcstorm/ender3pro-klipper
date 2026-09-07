@@ -1,0 +1,64 @@
+[include moongate.cfg]
+
+## NOTE: The order of the [include] are IMPORTANT
+
+#####################################################################
+#   User Interface Software
+#####################################################################
+[include fluidd.cfg]
+[include mainsail.cfg]
+[include Hardware/*.cfg]
+[include Macros/**/*.cfg]
+[mcu host]
+serial: /tmp/klipper_host_mcu
+
+[board_pins]
+aliases:
+    # EXP1 header
+    EXP1_1=PB5,  EXP1_3=PA9,   EXP1_5=PA10, EXP1_7=PB8, EXP1_9=<GND>,
+    EXP1_2=PA15, EXP1_4=<RST>, EXP1_6=PB9,  EXP1_8=PD6, EXP1_10=<5V>
+
+#*# <---------------------- SAVE_CONFIG ---------------------->
+#*# DO NOT EDIT THIS BLOCK OR BELOW. The contents are auto-generated.
+#*#
+#*# [extruder]
+#*# control = pid
+#*# pid_kp = 37.598
+#*# pid_ki = 12.965
+#*# pid_kd = 27.259
+#*# pid_version = 1
+#*# pid_target = 210.00
+#*# pid_tolerance = 0.0200
+#*#
+#*# [heater_bed]
+#*# control = pid
+#*# pid_kp = 39.052
+#*# pid_ki = 0.539
+#*# pid_kd = 707.325
+#*# pid_version = 1
+#*# pid_target = 60.00
+#*# pid_tolerance = 0.0200
+#*#
+#*# [dockable_probe]
+#*# z_offset = 6.160
+#*#
+#*# [bed_mesh default]
+#*# version = 1
+#*# points =
+#*# 	0.034847, 0.042347, 0.034847, 0.032347, 0.029847, -0.002653, 0.027347
+#*# 	0.032347, 0.027347, 0.014847, 0.027347, 0.007347, -0.030153, 0.002347
+#*# 	0.027347, 0.017347, 0.009847, -0.000153, -0.000153, -0.027653, -0.002653
+#*# 	0.019847, 0.027347, 0.012347, -0.000153, 0.002347, -0.025153, 0.019847
+#*# 	0.022347, 0.032347, 0.017347, -0.012653, 0.004847, -0.005153, 0.029847
+#*# 	0.017347, 0.007347, 0.017347, -0.005153, 0.002347, -0.025153, 0.012347
+#*# 	0.047347, 0.012347, 0.014847, 0.014847, 0.032347, 0.007347, 0.047347
+#*# x_count = 7
+#*# y_count = 7
+#*# mesh_x_pps = 4
+#*# mesh_y_pps = 4
+#*# algo = bicubic
+#*# tension = 0.2
+#*# min_x = 30.0
+#*# max_x = 201.0
+#*# min_y = 42.0
+#*# max_y = 201.0
