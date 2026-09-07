@@ -29952,3 +29952,88 @@ sqlite based history database found! Copying...
 From https://github.com/adamcstorm/ender3pro-klipper
  * branch              main       -> FETCH_HEAD
 Already up to date.
+[main 9568191a] Autocommit from 2026-09-07 12:00:02
+ 85 files changed, 9108 insertions(+), 400 deletions(-)
+ rename {mmu => mmu.V3}/addons/blobifier.cfg (100%)
+ rename {mmu => mmu.V3}/addons/blobifier_beta.cfg (100%)
+ rename {mmu => mmu.V3}/addons/blobifier_hw.cfg (100%)
+ rename {mmu => mmu.V3}/addons/mmu_eject_buttons.cfg (100%)
+ rename {mmu => mmu.V3}/addons/mmu_eject_buttons_hw.cfg (100%)
+ rename {mmu => mmu.V3}/addons/mmu_erec_cutter.cfg (100%)
+ rename {mmu => mmu.V3}/addons/mmu_erec_cutter_hw.cfg (100%)
+ create mode 100644 mmu.V3/base/mmu.cfg
+ rename {mmu => mmu.V3}/base/mmu_cut_tip.cfg (100%)
+ rename {mmu => mmu.V3}/base/mmu_form_tip.cfg (100%)
+ rename {mmu => mmu.V3}/base/mmu_hardware.cfg (100%)
+ rename {mmu => mmu.V3}/base/mmu_heater_vent.cfg (100%)
+ rename {mmu => mmu.V3}/base/mmu_leds.cfg (100%)
+ create mode 100644 mmu.V3/base/mmu_macro_vars.cfg
+ rename {mmu => mmu.V3}/base/mmu_parameters.cfg (100%)
+ rename {mmu => mmu.V3}/base/mmu_purge.cfg (100%)
+ rename {mmu => mmu.V3}/base/mmu_sequence.cfg (100%)
+ rename {mmu => mmu.V3}/base/mmu_software.cfg (100%)
+ rename {mmu => mmu.V3}/base/mmu_state.cfg (100%)
+ create mode 100644 mmu.V3/mmu_vars.cfg
+ create mode 120000 mmu.V3/optional/client_macros.cfg
+ create mode 120000 mmu.V3/optional/mmu_menu.cfg
+ create mode 100644 mmu.old-20260907-104947/.mmu_config
+ create mode 100644 mmu.old-20260907-104947/base/mmu.cfg
+ create mode 100644 mmu.old-20260907-104947/base/mmu_hardware_unit0.cfg
+ create mode 100644 mmu.old-20260907-104947/base/mmu_macro_vars.cfg
+ create mode 100644 mmu.old-20260907-104947/base/mmu_parameters_unit0.cfg
+ create mode 120000 mmu.old-20260907-104947/macros/blobifier.cfg
+ create mode 120000 mmu.old-20260907-104947/macros/mmu_cut_tip.cfg
+ create mode 120000 mmu.old-20260907-104947/macros/mmu_form_tip.cfg
+ create mode 120000 mmu.old-20260907-104947/macros/mmu_heater_vent.cfg
+ create mode 120000 mmu.old-20260907-104947/macros/mmu_misc.cfg
+ create mode 120000 mmu.old-20260907-104947/macros/mmu_purge.cfg
+ create mode 120000 mmu.old-20260907-104947/macros/mmu_sequence.cfg
+ create mode 120000 mmu.old-20260907-104947/macros/mmu_servo_cutter.cfg
+ create mode 120000 mmu.old-20260907-104947/macros/mmu_software.cfg
+ create mode 120000 mmu.old-20260907-104947/macros/mmu_state.cfg
+ create mode 100644 mmu.old-20260907-104947/mmu_vars.cfg
+ create mode 120000 mmu.old-20260907-104947/optional/client_macros.cfg
+ create mode 120000 mmu.old-20260907-104947/optional/mmu_menu.cfg
+ create mode 100644 mmu.old-20260907-105554/.mmu_config
+ create mode 100644 mmu.old-20260907-105554/base/mmu.cfg
+ create mode 100644 mmu.old-20260907-105554/base/mmu_hardware_unit0.cfg
+ create mode 100644 mmu.old-20260907-105554/base/mmu_macro_vars.cfg
+ create mode 100644 mmu.old-20260907-105554/base/mmu_parameters_unit0.cfg
+ create mode 120000 mmu.old-20260907-105554/macros/blobifier.cfg
+ create mode 120000 mmu.old-20260907-105554/macros/mmu_cut_tip.cfg
+ create mode 120000 mmu.old-20260907-105554/macros/mmu_form_tip.cfg
+ create mode 120000 mmu.old-20260907-105554/macros/mmu_heater_vent.cfg
+ create mode 120000 mmu.old-20260907-105554/macros/mmu_misc.cfg
+ create mode 120000 mmu.old-20260907-105554/macros/mmu_purge.cfg
+ create mode 120000 mmu.old-20260907-105554/macros/mmu_sequence.cfg
+ create mode 120000 mmu.old-20260907-105554/macros/mmu_servo_cutter.cfg
+ create mode 120000 mmu.old-20260907-105554/macros/mmu_software.cfg
+ create mode 120000 mmu.old-20260907-105554/macros/mmu_state.cfg
+ create mode 100644 mmu.old-20260907-105554/mmu_vars.cfg
+ create mode 120000 mmu.old-20260907-105554/optional/client_macros.cfg
+ create mode 120000 mmu.old-20260907-105554/optional/mmu_menu.cfg
+ create mode 100644 mmu/.mmu_config
+ create mode 100644 mmu/base/mmu_hardware_unit0.cfg
+ create mode 100644 mmu/base/mmu_parameters_unit0.cfg
+ create mode 120000 mmu/macros/blobifier.cfg
+ create mode 120000 mmu/macros/mmu_cut_tip.cfg
+ create mode 120000 mmu/macros/mmu_form_tip.cfg
+ create mode 120000 mmu/macros/mmu_heater_vent.cfg
+ create mode 120000 mmu/macros/mmu_misc.cfg
+ create mode 120000 mmu/macros/mmu_purge.cfg
+ create mode 120000 mmu/macros/mmu_sequence.cfg
+ create mode 120000 mmu/macros/mmu_servo_cutter.cfg
+ create mode 120000 mmu/macros/mmu_software.cfg
+ create mode 120000 mmu/macros/mmu_state.cfg
+ create mode 100644 moonraker.conf.old-20260907-093732
+ create mode 100644 moonraker.conf.old-20260907-104947
+ create mode 100644 moonraker.conf.old-20260907-105554
+ create mode 100644 printer.cfg.old-20260907-093732
+ create mode 100644 printer.cfg.old-20260907-104947
+ create mode 100644 printer.cfg.old-20260907-105554
+To https://github.com/adamcstorm/ender3pro-klipper.git/
+   c5004703..9568191a  main -> main
+sqlite based history database found! Copying...
+From https://github.com/adamcstorm/ender3pro-klipper
+ * branch              main       -> FETCH_HEAD
+Already up to date.
