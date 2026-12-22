@@ -32756,3 +32756,432 @@ sqlite based history database found! Copying...
 From https://github.com/adamcstorm/ender3pro-klipper
  * branch              main       -> FETCH_HEAD
 Already up to date.
+[main be21c797] Autocommit from 2026-12-21 12:00:03
+ 432 files changed, 24865 insertions(+), 1734 deletions(-)
+ rename {mmu.old-20260907-104947 => HH-backups/mmu.old-20260907-104947}/.mmu_config (100%)
+ rename {mmu.old-20260907-104947 => HH-backups/mmu.old-20260907-104947}/base/mmu.cfg (100%)
+ rename {mmu.old-20260907-104947 => HH-backups/mmu.old-20260907-104947}/base/mmu_hardware_unit0.cfg (100%)
+ rename {mmu.old-20260907-104947 => HH-backups/mmu.old-20260907-104947}/base/mmu_macro_vars.cfg (100%)
+ rename {mmu.old-20260907-104947 => HH-backups/mmu.old-20260907-104947}/base/mmu_parameters_unit0.cfg (100%)
+ rename {mmu.old-20260907-104947 => HH-backups/mmu.old-20260907-104947}/macros/blobifier.cfg (100%)
+ rename {mmu.old-20260907-104947 => HH-backups/mmu.old-20260907-104947}/macros/mmu_cut_tip.cfg (100%)
+ rename {mmu.old-20260907-104947 => HH-backups/mmu.old-20260907-104947}/macros/mmu_form_tip.cfg (100%)
+ rename {mmu.old-20260907-104947 => HH-backups/mmu.old-20260907-104947}/macros/mmu_heater_vent.cfg (100%)
+ rename {mmu.old-20260907-104947 => HH-backups/mmu.old-20260907-104947}/macros/mmu_misc.cfg (100%)
+ rename {mmu.old-20260907-104947 => HH-backups/mmu.old-20260907-104947}/macros/mmu_purge.cfg (100%)
+ rename {mmu.old-20260907-104947 => HH-backups/mmu.old-20260907-104947}/macros/mmu_sequence.cfg (100%)
+ rename {mmu.old-20260907-104947 => HH-backups/mmu.old-20260907-104947}/macros/mmu_servo_cutter.cfg (100%)
+ rename {mmu.old-20260907-104947 => HH-backups/mmu.old-20260907-104947}/macros/mmu_software.cfg (100%)
+ rename {mmu.old-20260907-104947 => HH-backups/mmu.old-20260907-104947}/macros/mmu_state.cfg (100%)
+ rename {mmu.old-20260907-104947 => HH-backups/mmu.old-20260907-104947}/mmu_vars.cfg (100%)
+ rename {mmu.old-20260907-104947 => HH-backups/mmu.old-20260907-104947}/optional/client_macros.cfg (100%)
+ rename {mmu.old-20260907-104947 => HH-backups/mmu.old-20260907-104947}/optional/mmu_menu.cfg (100%)
+ rename {mmu.old-20260907-105554 => HH-backups/mmu.old-20260907-105554}/.mmu_config (100%)
+ rename {mmu.old-20260907-105554 => HH-backups/mmu.old-20260907-105554}/base/mmu.cfg (100%)
+ rename {mmu.old-20260907-105554 => HH-backups/mmu.old-20260907-105554}/base/mmu_hardware_unit0.cfg (100%)
+ rename {mmu.old-20260907-105554 => HH-backups/mmu.old-20260907-105554}/base/mmu_macro_vars.cfg (100%)
+ rename {mmu.old-20260907-105554 => HH-backups/mmu.old-20260907-105554}/base/mmu_parameters_unit0.cfg (100%)
+ rename {mmu.old-20260907-105554 => HH-backups/mmu.old-20260907-105554}/macros/blobifier.cfg (100%)
+ rename {mmu.old-20260907-105554 => HH-backups/mmu.old-20260907-105554}/macros/mmu_cut_tip.cfg (100%)
+ rename {mmu.old-20260907-105554 => HH-backups/mmu.old-20260907-105554}/macros/mmu_form_tip.cfg (100%)
+ rename {mmu.old-20260907-105554 => HH-backups/mmu.old-20260907-105554}/macros/mmu_heater_vent.cfg (100%)
+ rename {mmu.old-20260907-105554 => HH-backups/mmu.old-20260907-105554}/macros/mmu_misc.cfg (100%)
+ rename {mmu.old-20260907-105554 => HH-backups/mmu.old-20260907-105554}/macros/mmu_purge.cfg (100%)
+ rename {mmu.old-20260907-105554 => HH-backups/mmu.old-20260907-105554}/macros/mmu_sequence.cfg (100%)
+ rename {mmu.old-20260907-105554 => HH-backups/mmu.old-20260907-105554}/macros/mmu_servo_cutter.cfg (100%)
+ rename {mmu.old-20260907-105554 => HH-backups/mmu.old-20260907-105554}/macros/mmu_software.cfg (100%)
+ rename {mmu.old-20260907-105554 => HH-backups/mmu.old-20260907-105554}/macros/mmu_state.cfg (100%)
+ rename {mmu.old-20260907-105554 => HH-backups/mmu.old-20260907-105554}/mmu_vars.cfg (100%)
+ rename {mmu.old-20260907-105554 => HH-backups/mmu.old-20260907-105554}/optional/client_macros.cfg (100%)
+ rename {mmu.old-20260907-105554 => HH-backups/mmu.old-20260907-105554}/optional/mmu_menu.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/.mmu_config (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/base/mmu.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/base/mmu_hardware_unit0.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/base/mmu_macro_vars.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/base/mmu_parameters_unit0.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/macros/blobifier.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/macros/mmu_cut_tip.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/macros/mmu_form_tip.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/macros/mmu_heater_vent.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/macros/mmu_misc.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/macros/mmu_purge.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/macros/mmu_sequence.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/macros/mmu_servo_cutter.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/macros/mmu_software.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/macros/mmu_state.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/mmu.V3/addons/blobifier.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/mmu.V3/addons/blobifier_beta.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/mmu.V3/addons/blobifier_hw.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/mmu.V3/addons/mmu_eject_buttons.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/mmu.V3/addons/mmu_eject_buttons_hw.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/mmu.V3/addons/mmu_erec_cutter.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/mmu.V3/addons/mmu_erec_cutter_hw.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/mmu.V3/base/mmu.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/mmu.V3/base/mmu_cut_tip.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/mmu.V3/base/mmu_form_tip.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/mmu.V3/base/mmu_hardware.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/mmu.V3/base/mmu_heater_vent.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/mmu.V3/base/mmu_leds.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/mmu.V3/base/mmu_macro_vars.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/mmu.V3/base/mmu_parameters.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/mmu.V3/base/mmu_purge.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/mmu.V3/base/mmu_sequence.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/mmu.V3/base/mmu_software.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/mmu.V3/base/mmu_state.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/mmu.V3/mmu_vars.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/mmu.V3/optional/client_macros.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/mmu.V3/optional/mmu_menu.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/mmu_vars.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/optional/client_macros.cfg (100%)
+ rename {mmu.old-20260907-144336 => HH-backups/mmu.old-20260907-144336}/optional/mmu_menu.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/.mmu_config (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/base/mmu.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/base/mmu_hardware_unit0.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/base/mmu_macro_vars.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/base/mmu_parameters_unit0.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/macros/blobifier.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/macros/mmu_cut_tip.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/macros/mmu_form_tip.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/macros/mmu_heater_vent.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/macros/mmu_misc.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/macros/mmu_purge.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/macros/mmu_sequence.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/macros/mmu_servo_cutter.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/macros/mmu_software.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/macros/mmu_state.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/mmu.V3/addons/blobifier.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/mmu.V3/addons/blobifier_beta.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/mmu.V3/addons/blobifier_hw.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/mmu.V3/addons/mmu_eject_buttons.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/mmu.V3/addons/mmu_eject_buttons_hw.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/mmu.V3/addons/mmu_erec_cutter.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/mmu.V3/addons/mmu_erec_cutter_hw.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/mmu.V3/base/mmu.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/mmu.V3/base/mmu_cut_tip.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/mmu.V3/base/mmu_form_tip.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/mmu.V3/base/mmu_hardware.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/mmu.V3/base/mmu_heater_vent.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/mmu.V3/base/mmu_leds.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/mmu.V3/base/mmu_macro_vars.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/mmu.V3/base/mmu_parameters.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/mmu.V3/base/mmu_purge.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/mmu.V3/base/mmu_sequence.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/mmu.V3/base/mmu_software.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/mmu.V3/base/mmu_state.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/mmu.V3/mmu_vars.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/mmu.V3/optional/client_macros.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/mmu.V3/optional/mmu_menu.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/mmu_vars.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/optional/client_macros.cfg (100%)
+ rename {mmu.old-20260907-222153 => HH-backups/mmu.old-20260907-222153}/optional/mmu_menu.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/.mmu_config (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/base/mmu.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/base/mmu_hardware_unit0.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/base/mmu_macro_vars.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/base/mmu_parameters_unit0.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/macros/blobifier.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/macros/mmu_cut_tip.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/macros/mmu_form_tip.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/macros/mmu_heater_vent.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/macros/mmu_misc.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/macros/mmu_purge.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/macros/mmu_sequence.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/macros/mmu_servo_cutter.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/macros/mmu_software.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/macros/mmu_state.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/mmu.V3/addons/blobifier.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/mmu.V3/addons/blobifier_beta.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/mmu.V3/addons/blobifier_hw.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/mmu.V3/addons/mmu_eject_buttons.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/mmu.V3/addons/mmu_eject_buttons_hw.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/mmu.V3/addons/mmu_erec_cutter.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/mmu.V3/addons/mmu_erec_cutter_hw.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/mmu.V3/base/mmu.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/mmu.V3/base/mmu_cut_tip.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/mmu.V3/base/mmu_form_tip.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/mmu.V3/base/mmu_hardware.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/mmu.V3/base/mmu_heater_vent.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/mmu.V3/base/mmu_leds.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/mmu.V3/base/mmu_macro_vars.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/mmu.V3/base/mmu_parameters.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/mmu.V3/base/mmu_purge.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/mmu.V3/base/mmu_sequence.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/mmu.V3/base/mmu_software.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/mmu.V3/base/mmu_state.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/mmu.V3/mmu_vars.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/mmu.V3/optional/client_macros.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/mmu.V3/optional/mmu_menu.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/mmu_vars.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/optional/client_macros.cfg (100%)
+ rename {mmu.old-20260907-222513 => HH-backups/mmu.old-20260907-222513}/optional/mmu_menu.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/.mmu_config (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/base/mmu.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/base/mmu_hardware_unit0.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/base/mmu_macro_vars.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/base/mmu_parameters_unit0.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/macros/blobifier.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/macros/mmu_cut_tip.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/macros/mmu_form_tip.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/macros/mmu_heater_vent.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/macros/mmu_misc.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/macros/mmu_purge.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/macros/mmu_sequence.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/macros/mmu_servo_cutter.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/macros/mmu_software.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/macros/mmu_state.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/mmu.V3/addons/blobifier.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/mmu.V3/addons/blobifier_beta.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/mmu.V3/addons/blobifier_hw.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/mmu.V3/addons/mmu_eject_buttons.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/mmu.V3/addons/mmu_eject_buttons_hw.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/mmu.V3/addons/mmu_erec_cutter.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/mmu.V3/addons/mmu_erec_cutter_hw.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/mmu.V3/base/mmu.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/mmu.V3/base/mmu_cut_tip.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/mmu.V3/base/mmu_form_tip.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/mmu.V3/base/mmu_hardware.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/mmu.V3/base/mmu_heater_vent.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/mmu.V3/base/mmu_leds.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/mmu.V3/base/mmu_macro_vars.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/mmu.V3/base/mmu_parameters.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/mmu.V3/base/mmu_purge.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/mmu.V3/base/mmu_sequence.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/mmu.V3/base/mmu_software.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/mmu.V3/base/mmu_state.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/mmu.V3/mmu_vars.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/mmu.V3/optional/client_macros.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/mmu.V3/optional/mmu_menu.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/mmu_vars.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/optional/client_macros.cfg (100%)
+ rename {mmu.old-20260908-235355 => HH-backups/mmu.old-20260908-235355}/optional/mmu_menu.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/.mmu_config (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/base/mmu.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/base/mmu_hardware_unit0.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/base/mmu_macro_vars.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/base/mmu_parameters_unit0.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/macros/blobifier.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/macros/mmu_cut_tip.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/macros/mmu_form_tip.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/macros/mmu_heater_vent.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/macros/mmu_misc.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/macros/mmu_purge.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/macros/mmu_sequence.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/macros/mmu_servo_cutter.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/macros/mmu_software.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/macros/mmu_state.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/mmu.V3/addons/blobifier.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/mmu.V3/addons/blobifier_beta.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/mmu.V3/addons/blobifier_hw.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/mmu.V3/addons/mmu_eject_buttons.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/mmu.V3/addons/mmu_eject_buttons_hw.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/mmu.V3/addons/mmu_erec_cutter.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/mmu.V3/addons/mmu_erec_cutter_hw.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/mmu.V3/base/mmu.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/mmu.V3/base/mmu_cut_tip.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/mmu.V3/base/mmu_form_tip.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/mmu.V3/base/mmu_hardware.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/mmu.V3/base/mmu_heater_vent.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/mmu.V3/base/mmu_leds.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/mmu.V3/base/mmu_macro_vars.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/mmu.V3/base/mmu_parameters.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/mmu.V3/base/mmu_purge.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/mmu.V3/base/mmu_sequence.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/mmu.V3/base/mmu_software.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/mmu.V3/base/mmu_state.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/mmu.V3/mmu_vars.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/mmu.V3/optional/client_macros.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/mmu.V3/optional/mmu_menu.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/mmu_vars.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/optional/client_macros.cfg (100%)
+ rename {mmu.old-20260909-002212 => HH-backups/mmu.old-20260909-002212}/optional/mmu_menu.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/.mmu_config (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/base/mmu.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/base/mmu_hardware_unit0.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/base/mmu_macro_vars.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/base/mmu_parameters_unit0.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/macros/blobifier.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/macros/mmu_cut_tip.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/macros/mmu_form_tip.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/macros/mmu_heater_vent.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/macros/mmu_misc.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/macros/mmu_purge.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/macros/mmu_sequence.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/macros/mmu_servo_cutter.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/macros/mmu_software.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/macros/mmu_state.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/mmu.V3/addons/blobifier.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/mmu.V3/addons/blobifier_beta.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/mmu.V3/addons/blobifier_hw.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/mmu.V3/addons/mmu_eject_buttons.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/mmu.V3/addons/mmu_eject_buttons_hw.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/mmu.V3/addons/mmu_erec_cutter.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/mmu.V3/addons/mmu_erec_cutter_hw.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/mmu.V3/base/mmu.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/mmu.V3/base/mmu_cut_tip.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/mmu.V3/base/mmu_form_tip.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/mmu.V3/base/mmu_hardware.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/mmu.V3/base/mmu_heater_vent.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/mmu.V3/base/mmu_leds.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/mmu.V3/base/mmu_macro_vars.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/mmu.V3/base/mmu_parameters.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/mmu.V3/base/mmu_purge.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/mmu.V3/base/mmu_sequence.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/mmu.V3/base/mmu_software.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/mmu.V3/base/mmu_state.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/mmu.V3/mmu_vars.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/mmu.V3/optional/client_macros.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/mmu.V3/optional/mmu_menu.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/mmu_vars.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/optional/client_macros.cfg (100%)
+ rename {mmu.old-20260909-005043 => HH-backups/mmu.old-20260909-005043}/optional/mmu_menu.cfg (100%)
+ create mode 100644 HH-backups/mmu.old-20261221-110311/.mmu_config
+ create mode 100644 HH-backups/mmu.old-20261221-110311/base/mmu.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110311/base/mmu_hardware_unit0.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110311/base/mmu_macro_vars.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110311/base/mmu_parameters_unit0.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110311/macros/blobifier.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110311/macros/mmu_cut_tip.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110311/macros/mmu_form_tip.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110311/macros/mmu_heater_vent.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110311/macros/mmu_misc.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110311/macros/mmu_purge.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110311/macros/mmu_sequence.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110311/macros/mmu_servo_cutter.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110311/macros/mmu_software.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110311/macros/mmu_state.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110311/mmu.V3/addons/blobifier.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110311/mmu.V3/addons/blobifier_beta.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110311/mmu.V3/addons/blobifier_hw.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110311/mmu.V3/addons/mmu_eject_buttons.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110311/mmu.V3/addons/mmu_eject_buttons_hw.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110311/mmu.V3/addons/mmu_erec_cutter.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110311/mmu.V3/addons/mmu_erec_cutter_hw.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110311/mmu.V3/base/mmu.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110311/mmu.V3/base/mmu_cut_tip.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110311/mmu.V3/base/mmu_form_tip.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110311/mmu.V3/base/mmu_hardware.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110311/mmu.V3/base/mmu_heater_vent.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110311/mmu.V3/base/mmu_leds.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110311/mmu.V3/base/mmu_macro_vars.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110311/mmu.V3/base/mmu_parameters.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110311/mmu.V3/base/mmu_purge.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110311/mmu.V3/base/mmu_sequence.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110311/mmu.V3/base/mmu_software.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110311/mmu.V3/base/mmu_state.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110311/mmu.V3/mmu_vars.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110311/mmu.V3/optional/client_macros.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110311/mmu.V3/optional/mmu_menu.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110311/mmu_vars.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110311/optional/client_macros.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110311/optional/mmu_menu.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110958/.mmu_config
+ create mode 100644 HH-backups/mmu.old-20261221-110958/base/mmu.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110958/base/mmu_hardware_unit0.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110958/base/mmu_macro_vars.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110958/base/mmu_parameters_unit0.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110958/macros/blobifier.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110958/macros/mmu_cut_tip.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110958/macros/mmu_form_tip.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110958/macros/mmu_heater_vent.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110958/macros/mmu_misc.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110958/macros/mmu_purge.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110958/macros/mmu_sequence.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110958/macros/mmu_servo_cutter.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110958/macros/mmu_software.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110958/macros/mmu_state.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110958/mmu.V3/addons/blobifier.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110958/mmu.V3/addons/blobifier_beta.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110958/mmu.V3/addons/blobifier_hw.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110958/mmu.V3/addons/mmu_eject_buttons.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110958/mmu.V3/addons/mmu_eject_buttons_hw.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110958/mmu.V3/addons/mmu_erec_cutter.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110958/mmu.V3/addons/mmu_erec_cutter_hw.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110958/mmu.V3/base/mmu.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110958/mmu.V3/base/mmu_cut_tip.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110958/mmu.V3/base/mmu_form_tip.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110958/mmu.V3/base/mmu_hardware.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110958/mmu.V3/base/mmu_heater_vent.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110958/mmu.V3/base/mmu_leds.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110958/mmu.V3/base/mmu_macro_vars.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110958/mmu.V3/base/mmu_parameters.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110958/mmu.V3/base/mmu_purge.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110958/mmu.V3/base/mmu_sequence.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110958/mmu.V3/base/mmu_software.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110958/mmu.V3/base/mmu_state.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110958/mmu.V3/mmu_vars.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110958/mmu.V3/optional/client_macros.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110958/mmu.V3/optional/mmu_menu.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-110958/mmu_vars.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110958/optional/client_macros.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-110958/optional/mmu_menu.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-112119/.mmu_config
+ create mode 100644 HH-backups/mmu.old-20261221-112119/base/mmu.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-112119/base/mmu_hardware_unit0.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-112119/base/mmu_macro_vars.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-112119/base/mmu_parameters_unit0.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-112119/macros/blobifier.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-112119/macros/mmu_cut_tip.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-112119/macros/mmu_form_tip.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-112119/macros/mmu_heater_vent.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-112119/macros/mmu_misc.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-112119/macros/mmu_purge.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-112119/macros/mmu_sequence.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-112119/macros/mmu_servo_cutter.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-112119/macros/mmu_software.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-112119/macros/mmu_state.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-112119/mmu.V3/addons/blobifier.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-112119/mmu.V3/addons/blobifier_beta.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-112119/mmu.V3/addons/blobifier_hw.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-112119/mmu.V3/addons/mmu_eject_buttons.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-112119/mmu.V3/addons/mmu_eject_buttons_hw.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-112119/mmu.V3/addons/mmu_erec_cutter.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-112119/mmu.V3/addons/mmu_erec_cutter_hw.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-112119/mmu.V3/base/mmu.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-112119/mmu.V3/base/mmu_cut_tip.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-112119/mmu.V3/base/mmu_form_tip.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-112119/mmu.V3/base/mmu_hardware.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-112119/mmu.V3/base/mmu_heater_vent.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-112119/mmu.V3/base/mmu_leds.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-112119/mmu.V3/base/mmu_macro_vars.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-112119/mmu.V3/base/mmu_parameters.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-112119/mmu.V3/base/mmu_purge.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-112119/mmu.V3/base/mmu_sequence.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-112119/mmu.V3/base/mmu_software.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-112119/mmu.V3/base/mmu_state.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-112119/mmu.V3/mmu_vars.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-112119/mmu.V3/optional/client_macros.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-112119/mmu.V3/optional/mmu_menu.cfg
+ create mode 100644 HH-backups/mmu.old-20261221-112119/mmu_vars.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-112119/optional/client_macros.cfg
+ create mode 120000 HH-backups/mmu.old-20261221-112119/optional/mmu_menu.cfg
+ rename moonraker.conf.old-20260907-093732 => HH-backups/moonraker.conf.old-20260907-093732 (100%)
+ rename moonraker.conf.old-20260907-104947 => HH-backups/moonraker.conf.old-20260907-104947 (100%)
+ rename moonraker.conf.old-20260907-105554 => HH-backups/moonraker.conf.old-20260907-105554 (100%)
+ rename moonraker.conf.old-20260907-144336 => HH-backups/moonraker.conf.old-20260907-144336 (100%)
+ rename moonraker.conf.old-20260907-222153 => HH-backups/moonraker.conf.old-20260907-222153 (100%)
+ rename moonraker.conf.old-20260907-222513 => HH-backups/moonraker.conf.old-20260907-222513 (100%)
+ rename moonraker.conf.old-20260908-235355 => HH-backups/moonraker.conf.old-20260908-235355 (100%)
+ rename moonraker.conf.old-20260909-002212 => HH-backups/moonraker.conf.old-20260909-002212 (100%)
+ rename moonraker.conf.old-20260909-005043 => HH-backups/moonraker.conf.old-20260909-005043 (100%)
+ create mode 100644 HH-backups/moonraker.conf.old-20261221-110311
+ create mode 100644 HH-backups/moonraker.conf.old-20261221-110958
+ create mode 100644 HH-backups/moonraker.conf.old-20261221-112119
+ rename printer.cfg.old-20260907-093732 => HH-backups/printer.cfg.old-20260907-093732 (100%)
+ rename printer.cfg.old-20260907-104947 => HH-backups/printer.cfg.old-20260907-104947 (100%)
+ rename printer.cfg.old-20260907-105554 => HH-backups/printer.cfg.old-20260907-105554 (100%)
+ rename printer.cfg.old-20260907-144336 => HH-backups/printer.cfg.old-20260907-144336 (100%)
+ rename printer.cfg.old-20260907-222153 => HH-backups/printer.cfg.old-20260907-222153 (100%)
+ rename printer.cfg.old-20260907-222513 => HH-backups/printer.cfg.old-20260907-222513 (100%)
+ rename printer.cfg.old-20260908-235355 => HH-backups/printer.cfg.old-20260908-235355 (100%)
+ rename printer.cfg.old-20260909-002212 => HH-backups/printer.cfg.old-20260909-002212 (100%)
+ rename printer.cfg.old-20260909-005043 => HH-backups/printer.cfg.old-20260909-005043 (100%)
+ rename printer_kalico.cfg => HH-backups/printer.cfg.old-20261221-110311 (100%)
+ create mode 100644 HH-backups/printer.cfg.old-20261221-110958
+ create mode 100644 HH-backups/printer.cfg.old-20261221-112119
+ create mode 100644 printer_klipper_main.cfg
+To https://github.com/adamcstorm/ender3pro-klipper.git/
+   2b89b129..be21c797  main -> main
+sqlite based history database found! Copying...
+From https://github.com/adamcstorm/ender3pro-klipper
+ * branch              main       -> FETCH_HEAD
+Already up to date.
